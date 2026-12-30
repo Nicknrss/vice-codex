@@ -21,7 +21,7 @@ It shows what the game itself counts towards 100%, and what you have left.
 
 ## From the same author
 
-VIce Codex is one of three projects for playing GTA VI on PC. Each one works on its own.
+VIce Codex is one of four projects for playing GTA VI on PC. Each one works on its own.
 
 <table>
 <tr>
@@ -36,6 +36,13 @@ VIce Codex is one of three projects for playing GTA VI on PC. Each one works on 
 <p><b>The in-game menu.</b> Play as Niko Bellic, Brian, Vicki or about 300 others, and spawn 281 vehicles. Story mode only, with keyboard or controller.</p>
 <p>Early version: back up your saves first.</p>
 <p><a href="https://github.com/Nicknrss/VIceMenu/releases"><b>Get VIceMenu</b></a></p>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<h3><a href="https://github.com/Nicknrss/VIceTubeRadio">VIceTubeRadio</a></h3>
+<p><b>YouTube Music on the game's radio.</b> A station of its own on the wheel, with the player over the game and your phone as the remote.</p>
+<p>Early version: not tried in the game yet.</p>
 </td>
 </tr>
 </table>
