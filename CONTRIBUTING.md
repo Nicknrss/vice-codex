@@ -1,6 +1,6 @@
 # Relatos dos jogadores / Player reports
 
-O jeito mais fácil de relatar é pelo app ou pelo [site](https://nicknrss.github.io/vice-codex/), em **Comunidade**: ele pergunta o que é, se é novo e se tem spoiler, mostra o que já existe de parecido e abre o issue preenchido. Any language is fine. Nunca anexe o seu save.
+O jeito mais fácil de relatar é pelo app ou pelo [site](https://vicecodex.github.io/), em **Comunidade**: ele pergunta o que é, se é novo e se tem spoiler, mostra o que já existe de parecido e abre o issue preenchido. Any language is fine. Nunca anexe o seu save.
 
 ## Antes de pôr algo no guia
 

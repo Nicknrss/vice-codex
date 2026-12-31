@@ -7,7 +7,7 @@
 **The 100% guide for GTA VI story mode that reads your save.**
 It shows what the game itself counts towards 100%, what you still have left, and where to find it.
 
-[![Open the site](https://img.shields.io/badge/Web-Open%20the%20site-ff6b9d?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nicknrss.github.io/vice-codex/)
+[![Open the site](https://img.shields.io/badge/Web-Open%20the%20site-ff6b9d?style=for-the-badge&logo=googlechrome&logoColor=white)](https://vicecodex.github.io/)
 [![Windows](https://img.shields.io/badge/Windows-Download-7a3fc8?style=for-the-badge)](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Windows-setup.exe)
 [![Linux](https://img.shields.io/badge/Linux-AppImage-3d6b78?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Linux.AppImage)
 [![Mac](https://img.shields.io/badge/Mac-Download-4a4458?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Nicknrss/vice-codex/releases/latest)
@@ -57,7 +57,7 @@ If it helps you, **leave a star**: it is free and helps other players find it.
 | Linux, any distribution | [`VIce-Codex-Linux.AppImage`](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Linux.AppImage) (make it executable and open it) |
 | Debian, Ubuntu / Fedora | [`.deb`](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Linux.deb) / [`.rpm`](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Linux.rpm) |
 | Mac | [Apple Silicon](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Mac-Apple.dmg) / [Intel](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Mac-Intel.dmg) |
-| Phone, or nothing to install | [The site](https://nicknrss.github.io/vice-codex/). You tick things by hand and they stay in your browser. |
+| Phone, or nothing to install | [The site](https://vicecodex.github.io/). You tick things by hand and they stay in your browser. |
 
 The files are not signed with a paid certificate. Windows may show SmartScreen: choose *More info*, then *Run anyway*. On a Mac, allow the app in *System Settings, Privacy & Security*.
 

@@ -1,21 +1,26 @@
-name: Site
+# O site mora em https://vicecodex.github.io/ (repositório vicecodex/vicecodex.github.io, que compila este código).
+# Para publicar: gh workflow run site.yml -R vicecodex/vicecodex.github.io (ele também roda uma vez por dia).
+# Aqui fica só o endereço antigo, que leva para o novo.
+name: Endereço antigo do site
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['src-tauri/**', 'consoles/**', 'community/**', '*.md']
+  push: { branches: [main], paths: ['.github/workflows/site.yml'] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: site, cancel-in-progress: true }
 jobs:
   site:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm run build
+      - run: |
+          mkdir dist
+          cat > dist/index.html <<'PAGE'
+          <!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>VIce Codex</title>
+          <link rel="canonical" href="https://vicecodex.github.io/">
+          <script>location.replace('https://vicecodex.github.io/' + location.hash)</script>
+          <meta http-equiv="refresh" content="1; url=https://vicecodex.github.io/">
+          <p>O VIce Codex mudou para <a href="https://vicecodex.github.io/">vicecodex.github.io</a>.</p></html>
+          PAGE
+          cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: deploy
