@@ -75,9 +75,14 @@ fn patient(url: &str) -> Result<Vec<u8>, ureq::Error> {
     }
 }
 
+/// Só os sites da lista e sem voltar pasta. Reticências no nome do arquivo ("InTheBeginning...") valem.
+fn allowed(url: &str) -> bool {
+    IMAGES.iter().any(|p| url.starts_with(p)) && !url.split(['/', '\\']).any(|part| part == "..")
+}
+
 /// A imagem do endereço, do cache ou da internet. Só é guardado o que é mesmo uma imagem.
 pub fn image(url: &str, cache: &Path) -> Option<(Vec<u8>, &'static str)> {
-    if !IMAGES.iter().any(|p| url.starts_with(p)) || url.contains("..") {
+    if !allowed(url) {
         return None;
     }
     let file = cache.join(hex(url.as_bytes()));
@@ -179,6 +184,13 @@ mod tests {
         json!({"tag_name": tag, "body": "x", "assets": [{"name": format!("VIce-Codex-{FILE}"), "browser_download_url": url, "size": 10, "digest": digest}]})
     }
 
+    #[test]
+    fn image_addresses() {
+        assert!(allowed("https://gta.wiki/images/thumb/InTheBeginning...-GTAVI-Trophy.png/360px-InTheBeginning...-GTAVI-Trophy.png"));
+        assert!(!allowed("https://gta.wiki/images/../w/index.php"));
+        assert!(!allowed("https://gta.wiki/images/..\\w"));
+        assert!(!allowed("https://example.com/a.png"));
+    }
     #[test]
     fn only_a_newer_release_with_a_hash_from_the_repository() {
         let (good, hash) = (format!("{DOWNLOADS}v0.10.0/a-setup.exe"), json!(format!("sha256:{}", "a".repeat(64))));
