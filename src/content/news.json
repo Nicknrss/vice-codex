@@ -1,0 +1,79 @@
+[
+  {
+    "version": "1.0.0-beta.1",
+    "title": "VIce Codex 1.0 beta",
+    "intro": "O guia de Leonida que lê o seu save e mostra só o que falta.",
+    "items": [
+      {
+        "icon": "save",
+        "title": "Seu save marca sozinho",
+        "text": "Missões, animais, veículos, equipamentos, segredos, armas únicas e conquistas aparecem feitos assim que você salva no jogo. O Codex lê sempre o save mais novo. No PC, no Xbox e no PS5.",
+        "to": "save",
+        "cta": "Ligar o save"
+      },
+      {
+        "icon": "missoes",
+        "title": "101 missões, passo a passo",
+        "text": "Onde começa, quem dá, o que fazer e o que ela libera. O fim da história fica atrás de um aviso de spoiler.",
+        "to": "missoes",
+        "cta": "Ver as missões"
+      },
+      {
+        "icon": "dicas",
+        "title": "Dicas de quem já rodou Leonida",
+        "text": "Como ganhar dinheiro, para quem vender, onde pegar cada ferramenta, estúdios de tatuagem, salões, unhas e personagens, com fotos.",
+        "to": "dicas",
+        "cta": "Abrir as dicas"
+      },
+      {
+        "icon": "guia",
+        "title": "Todos os animais",
+        "text": "Onde achar os 11 lendários, quanto o Bret paga, os 15 painéis dele e o compêndio inteiro, com foto de cada espécie.",
+        "to": "dicas/animais",
+        "cta": "Ver os animais"
+      },
+      {
+        "icon": "carros",
+        "title": "Onde achar cada carro",
+        "text": "Carros e motos com os lugares onde aparecem, em foto e no mapa, e a oficina ideal para cada um.",
+        "to": "carros",
+        "cta": "Ver os carros"
+      },
+      {
+        "icon": "mapa",
+        "title": "Modo overlay",
+        "text": "O app vira uma janela pequena por cima do jogo, com o mais importante em volta de onde você salvou e a distância de cada lugar. Seguir o personagem ao vivo vem em uma próxima versão.",
+        "to": "mapa",
+        "cta": "Abrir o mapa"
+      },
+      {
+        "icon": "armas",
+        "title": "Monte a arma peça por peça",
+        "text": "Silenciador, mira, pente e pintura entram na arma na hora, com a loja e o preço de cada coisa.",
+        "to": "armas/montar",
+        "cta": "Montar uma arma"
+      },
+      {
+        "icon": "segredos",
+        "title": "Segredos e os melhores easter eggs",
+        "text": "84 roteiros com foto, requisitos, passo a passo e o lugar no mapa. As missões secretas, como a do caranguejo gigante, também estão na aba Missões.",
+        "to": "segredos",
+        "cta": "Ver os segredos"
+      },
+      {
+        "icon": "mapa",
+        "title": "O mapa de Leonida",
+        "text": "Ruas nítidas, relevo, névoa onde você ainda não passou e filtros de feitos e faltam.",
+        "to": "mapa",
+        "cta": "Abrir o mapa"
+      },
+      {
+        "icon": "comunidade",
+        "title": "Descobriu algo? Conte para a gente",
+        "text": "O relato pergunta o que é, se é novo e se tem spoiler, e mostra se o Codex já tem algo parecido. Depois de conferido, entra no guia com o seu crédito.",
+        "to": "comunidade",
+        "cta": "Relatar"
+      }
+    ]
+  }
+]

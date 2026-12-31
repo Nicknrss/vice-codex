@@ -1,0 +1,91 @@
+/** Estúdios, salões e revistas de estilo. Fatos conferidos em gta.wiki, allthings.how e GAMES.GG; textos próprios. As fotos vêm da gta.wiki. */
+export interface Studio { name: string; at: string; area: string; look: string; text: string; image?: string; extra?: string; picks: [string, string, string][]; ultimate?: true }
+const snap = (s: string) => `Snapmatic-GTAVI-${s}.png`;
+/** `at`: o ponto do mapa. `picks`: desenho, em quem e preço. */
+export const TATTOOS: Studio[] = [
+  { name: 'The Inked Mermaid', at: 'tattoo-002', area: 'Key Lento', look: 'Tradicional americana', text: 'O primeiro que você alcança e o que tem o menu maior.', image: snap('InkedMermaidKeyLentoPost03'), extra: snap('InkedMermaidKeyLentoPost01'), picks: [['Winged Tiger', 'tronco', '$2.340'], ['Bat Woman', 'tronco', '$1.870'], ['Anchor', 'a mais barata', '$53']] },
+  { name: 'Layin’ Ink', at: 'tattoo-003', area: 'Hamlet', look: 'Preto e cinza', text: 'Luz e sombra, sem cor.', image: snap('LayinInkPost02'), extra: snap('LayinInkPost03'), picks: [['Till Death Do Us Part', '', '$2.100'], ['Momentos de Suerte', '', '$3.060'], ['Female Reaper', '', '$2.580']] },
+  { name: 'Inkomplete Tattoo Co.', at: 'tattoo-007', area: 'Rockridge', look: 'Old school', text: 'As melhores costas do Jason saem daqui. Fica a noroeste do hospital.', image: snap('INKOMPLETETattooPost02'), extra: snap('INKOMPLETETattooPost01'), picks: [['Fatalitas', 'Jason, costas', '$9.700'], ['Military Knife Pinup', 'Jason, braço esquerdo', '$1.400'], ['Mythic Patchwork', 'Lucia, tronco', '$4.450']] },
+  { name: 'Hyper Ink', at: 'tattoo-005', area: 'Little Cuba', look: 'Ilustrativa', text: 'Desenhos que parecem pintura. O melhor para a Lucia.', image: snap('HyperInktattooPost03'), extra: snap('HyperInktattooPost02'), picks: [['Three-Eyed Dog Witch', 'Lucia, tronco', '$12.285'], ['Mother’s Nature', 'Lucia, costas', '$6.700'], ['Beach Pinup', 'Jason, braço direito', '$1.610']] },
+  { name: 'Dominion Ink', at: 'tattoo-004', area: 'Downtown', look: 'Anime', text: 'Tem a tatuagem mais cara do jogo.', image: snap('DominionInkPost03'), extra: snap('DominionInkPost01'), picks: [['Sky Battle', 'Lucia, costas', '$14.700'], ['Bubblegum Power', 'Jason, costas', '$13.500'], ['Blossoming Snake', 'Lucia, perna direita', '$10.280'], ['Princess Robot Bubblegum', 'Jason, braço direito', '$3.950']] },
+  { name: 'Twa Ponya Tattoo', at: 'tattoo-008', area: 'La Perle', look: 'Neotradicional', text: 'Caveiras e mitologia com traço moderno.', image: snap('TWAPONYAPost01'), extra: snap('TWAPONYAPost02'), picks: [['Medusa', 'Jason, costas', '$8.600'], ['Death’s Head', 'Lucia, braço esquerdo', '$2.340'], ['Cherub Soldier', 'Jason, braço direito', '$2.100']] },
+  { name: 'Black Spot Tattoo', at: 'tattoo-009', area: 'Ocean Beach', look: 'Geométrica e preta', text: 'Mandalas e linhas finas.', image: snap('BlackSpotPost03'), extra: snap('BlackSpotPost02'), picks: [['Floral Mandala', 'Lucia, perna direita', '$14.500']] },
+  { name: 'Cross My Heart Tattoos', at: 'tattoo-006', area: 'Crosstown', look: 'New school', text: 'Ao norte da Panos Plaza. Traço exagerado, meio desenho animado.', image: snap('CrossMyHeartTattoosPost01'), extra: snap('CrossMyHeartTattoosPost02'), picks: [] },
+  { name: 'Blood Sugar Tattoo', at: 'tattoo-010', area: 'Ambrosia', look: 'Letras', text: 'Frases de família, sorte e risco.', image: snap('BLOODSUGARPost01'), extra: snap('BLOODSUGARPost03'), picks: [['Por Mi Familia Me Sacrificaré', 'Lucia, tronco', '$915'], ['Buena Suerte, Mala Suerte', 'Lucia', '$2.320'], ['No Risk, No Reward', 'Jason, braço esquerdo', '$775']] },
+  { name: 'Freedom Tattoo', at: 'tattoo-011', area: 'Port Gellhorn', look: 'Feita à mão', text: 'Desenhos pequenos e baratos, ponto por ponto.', image: snap('FreedomTattooPost01'), extra: snap('FreedomTattooPost03'), picks: [] },
+  { name: 'Electric Fang Tattoo', at: 'tattoo-001', area: 'Stockyard', look: 'New school', text: 'Mais de 50 desenhos do coletivo FAILE.', image: snap('ElectricFangPost02'), extra: snap('ElectricFangPost03'), picks: [['Winged Skeletons', 'os dois, costas', '$4.580'], ['Open Heart', 'Jason, tronco', '$1.220'], ['Happy Daze', 'a mais barata daqui', '$45']], ultimate: true },
+];
+export interface Salon { name: string; at: string; area: string; kind: 'Barbearia' | 'Unissex' | 'Salão de beleza'; text: string; image?: string; makeup?: true; nails?: string[]; ultimate?: true }
+export const SALONS: Salon[] = [
+  { name: 'Barnacle Beauties', at: 'haircut-004', area: 'Key Lento', kind: 'Unissex', text: 'O primeiro do jogo, com jeito de praia.', image: snap('BarnacleBeautiesSalonPost01'), makeup: true },
+  { name: 'Lori Scott Hair & Beauty', at: 'haircut-005', area: 'Watson Bay', kind: 'Unissex', text: 'Oito penteados só daqui para a Lucia, de $52 a $89. A melhor compra sem a Ultimate Edition.', image: snap('loriscottPost01'), makeup: true },
+  { name: 'Hair By Clair', at: 'haircut-006', area: 'Capri', kind: 'Salão de beleza', text: 'Cortes clássicos, de luxo. O único da região que faz unha.', image: snap('HairxClairPost01'), makeup: true, nails: ['Black French Tips', 'Black Lace'] },
+  { name: 'Kurt’s Barber Shop', at: 'haircut-002', area: 'Hamlet', kind: 'Barbearia', text: 'Preço baixo, moicanos, teias e chamas na máquina.', image: snap('KurtsBarbersPost01') },
+  { name: 'Sara’s Unisex Salon', at: 'haircut-001', area: 'Hamlet', kind: 'Salão de beleza', text: 'Nove penteados próprios para a Lucia ($45 a $130) e cinco raspados coloridos ($80 a $215).', image: snap('sarasunisexsalonPost01'), makeup: true, nails: ['Celestial Gold', 'Black Flames', 'Black Checkered L Script'], ultimate: true },
+  { name: 'AU Courant', at: 'haircut-007', area: 'Peacock Bay', kind: 'Unissex', text: 'O que está na moda em Vice City.', image: snap('AuCourantPost01'), makeup: true },
+  { name: 'Salon Pérez', at: 'haircut-008', area: 'Little Cuba', kind: 'Barbearia', text: 'Clássicos, ao lado do Safia Restaurant. Procure a fachada listrada.', image: snap('SalonPerezPost01') },
+  { name: 'Bellissima Hair Salon', at: 'haircut-009', area: 'Balsero', kind: 'Unissex', text: 'Dentro do mercado Tisha-Wocka. É o único que fecha à noite.' },
+  { name: 'Salon Belle', at: 'haircut-010', area: 'Rockridge', kind: 'Salão de beleza', text: 'Tranças e ondas. Entre no pátio do prédio: é a porta 103.', image: snap('SalonBellePost01'), makeup: true, nails: ['Chrome Fawn'] },
+  { name: 'Fabiola’s Unisex Salon', at: 'haircut-011', area: 'Rockridge', kind: 'Salão de beleza', text: 'Tranças e cachos. Fachada roxa, embaixo do trilho elevado.', image: snap('fabiolassalonPost01'), makeup: true, nails: ['Black Drip French Tips', 'Black Heart French Tips'] },
+  { name: 'Crosstown Cutz', at: 'haircut-012', area: 'Crosstown', kind: 'Barbearia', text: 'Degradê é com eles. Na esquina, ao lado da loja de bebidas.', image: snap('crosstowncutzPost01') },
+  { name: 'Clip & Fade', at: 'haircut-013', area: 'Stockyard', kind: 'Barbearia', text: 'O melhor para o Jason: 6 cortes próprios ($30 a $100) e 21 criativos ($100 a $310). Entre pelo arco “Stockyard Walls”, a pé.', image: snap('ClipnFadePost01'), makeup: true },
+  { name: 'Onyx Salon', at: 'haircut-019', area: 'Decor District', kind: 'Salão de beleza', text: 'Premiado, com as técnicas mais novas.', image: snap('ONYXofficialPost01'), makeup: true, nails: ['Merlot Red Gel', 'Gold Tiger Print', 'Black & Silver Snakeskin'] },
+  { name: 'Oomph!', at: 'haircut-014', area: 'Washington Beach', kind: 'Salão de beleza', text: 'O caro da praia.', image: snap('OOMPHPost01'), makeup: true, nails: ['Kitsch Illustration'] },
+  { name: 'Gabriel Wexler', at: 'haircut-015', area: 'Ocean Beach', kind: 'Salão de beleza', text: 'Do dia para a noite, sem exagero.', image: snap('GabrielWexlerPost01'), makeup: true, nails: ['Cherry Red Gel', 'Iridescent White'] },
+  { name: 'A Better You', at: 'haircut-016', area: 'Belville', kind: 'Salão de beleza', text: 'No centrinho comercial, ao lado da Brilliant Cuts Jewelers.', makeup: true, nails: ['Iridescent Crocodile', 'Donut Glaze & Strawberries'] },
+  { name: 'Pearl House Hair Salon', at: 'haircut-017', area: 'Port Gellhorn', kind: 'Unissex', text: 'Cortes desfiados e cores fortes, sem frescura.', image: snap('PearlHouseSalonPost01'), makeup: true },
+  { name: 'Captain Starlings Barber Shop', at: 'haircut-018', area: 'Ambrosia', kind: 'Unissex', text: 'A preferida dos motoqueiros. A placa diz barbearia, mas corta para os dois.', image: snap('CaptainStarlingBarbersPost01') },
+];
+export type MagKind = 'tatuagem' | 'cabelo-lucia' | 'maquiagem' | 'cabelo-jason' | 'barba';
+export interface Mag { name: string; kind: MagKind; at: string; image: string; where: string }
+const m = (kind: MagKind, name: string, at: string, image: string, where: string): Mag => ({ kind, name, at, image: `${kind === 'tatuagem' ? 'MagazineTattoo' : kind === 'maquiagem' || kind === 'cabelo-lucia' ? 'LuciaMagazineStyle' : 'JasonMagazineStyle'}-GTAVI-${image}.jpg`, where });
+/** As 45 revistas que liberam estilos quando lidas com o WAiNK. */
+export const MAGS: Mag[] = [
+  m('tatuagem', 'Circles of Hell Skull', 'magazine-042', 'CirclesofHellSkull', 'Port Gellhorn. Atrás da garagem, no degrau vermelho ao lado da porta com grade.'),
+  m('tatuagem', 'Glide or Die Hovercraft', 'magazine-044', 'GlideorDieHovercraft', 'Sandbars. No acampamento do hovercraft acidentado, na areia em frente às duas cadeiras.'),
+  m('tatuagem', 'The Freedom Raft', 'magazine-050', 'TheFreedomRaft', 'Permit Keys. Suba a rampa do barraco com o mata-insetos: está no chão, ao lado de uma caixa azul.'),
+  m('tatuagem', 'Backyard Wrestler Belt e Luchadora', 'magazine-051', 'BackyardWrestlerBeltLuchadora', 'Hamlet. No sofá florido, junto à bandeira B.A.M.'),
+  m('tatuagem', 'Graffiti Point', 'magazine-055', 'GraffitiPoint', 'Mount Kalaga. No alto da torre de vigia, na mesa da cozinha.'),
+  m('tatuagem', 'Humanatee e Seductive Mermaid', 'magazine-064', 'HumanateeSeductiveMermaid', 'Catalan Key. No depósito do prédio das estátuas de sereia, entre uma cadeira e um ventilador laranja.'),
+  m('tatuagem', 'Even Death Can’t Part Us e One Life, One Love', 'magazine-066', 'EvenDeathCantPartUsOneLifeOneLove', 'Mount Kalaga. Acampamento dos namorados, sobre a lona amarela.'),
+  m('tatuagem', 'Beached Cargo', 'magazine-073', 'BeachedCargo', 'Featherstone Islands. Dentro do contêiner encalhado, ao pé da cadeira dobrável.'),
+  m('tatuagem', 'The Bridge to Enlightenment', 'magazine-078', 'TheBridgetoEnlightenment', 'Gellhorn. Em frente à barraca amarela, no chão.'),
+  m('tatuagem', 'The Tower e The High Priestess (tarô)', 'magazine-086', 'TheTowerTarotTheHighPriestessTarot', 'Norte de Kelly County. No colchão. A revista verde embaixo do spray é outra.'),
+  m('tatuagem', 'Wandering Cowboy e Wandering Cowgirl', 'magazine-096', 'WanderingCowboyWanderingCowgirl', 'Bonanza. Num banco da igreja abandonada: chute as tábuas da porta para entrar.'),
+  m('tatuagem', 'Zombie Deer', 'style-magazine-010', 'ZombieDeer', 'Grayson. O escritório só abre depois de você encontrar o gato preto três vezes pela cidade.'),
+  m('tatuagem', 'Men From Mars e Women From Venus', 'style-magazine-015', 'MenFromMarsWomenFromVenus', 'Ambrosia. Na grama, ao lado da cadeira branca.'),
+  m('tatuagem', 'Fairyland Forest Gnome', 'style-magazine-018', 'FairylandForestGnome', 'Lummox County. No teto do trailer velho, junto aos trilhos.'),
+  m('tatuagem', 'Home Street Home', 'magazine-031', 'HomeStreetHome', 'Gellhorn. Num tapete marrom na porta do trailer.'),
+  m('tatuagem', 'Tee’d Off Dino', 'magazine-047', 'TeedOffDino', 'Frogswater. No Dino Golf, na beirada de uma mesa redonda de pedra, do lado de fora.'),
+  m('tatuagem', 'Vice City Monster Sculpture', 'magazine-111', 'ViceCityMonsterSculpture', 'Washington Beach. Embaixo da ponte verde, ao lado do pilar.'),
+  m('cabelo-lucia', 'Black Ear Web Buzz Cut', 'magazine-074', 'BlackEarWebBuzzCut', 'Hamlet. Na mesa de centro de vidro da sala.'),
+  m('cabelo-lucia', 'Floral Bun & Wavy Framing', 'magazine-085', 'FloralBunWavyFraming', 'Decor District. No chão da oficina de roupas.'),
+  m('cabelo-lucia', 'Pixie Cut', 'style-magazine-004', 'PixieCut', 'Washington Beach. No terraço mais baixo da cobertura, ao lado da piscina pequena.'),
+  m('cabelo-lucia', 'Spiky Bun & Framing', 'style-magazine-012', 'SpikyBunFraming', 'Ocean Beach. Cobertura do Annabelle Hotel, na Thompson Avenue: elevador pela porta branca lateral.'),
+  m('cabelo-lucia', 'Rose High Twin Buns', 'style-magazine-013', 'RoseHighTwinBuns', 'La Perle. Na cama do quarto laranja. A capa é a Dazzle.'),
+  m('cabelo-lucia', 'High Bun & MyMy Clip', 'magazine-053', 'HighBunMyMyClip', 'Capri. No pufe redondo da sala de vidro.'),
+  m('cabelo-lucia', 'Lilac-Brown 90s Beachy Waves', 'magazine-083', 'LilacBrown90sBeachyWaves', 'Gellhorn. No chão, em frente à cadeira azul, ao lado da piscina vazia.'),
+  m('maquiagem', 'Sunset Blush', 'magazine-049', 'SunsetBlush', 'Key Lento. Em cima da cama, perto do chapéu de palha.'),
+  m('maquiagem', 'Diamond Adorned Pink Cat Eye', 'magazine-071', 'DiamondAdornedPinkCatEye', 'Belville. Na mesa de jantar da sala verde.'),
+  m('maquiagem', 'Gothic Garnet', 'magazine-082', 'GothicGarnet', 'Hamlet. Em frente à delegacia, no chão do depósito, ao lado das cadeiras empilhadas.'),
+  m('maquiagem', 'Orange-Purple Neon Cat Eye', 'style-magazine-002', 'OrangePurpleNeonCatEye', 'Ocean Beach. Na cobertura, pelo elevador: num armário de madeira perto da churrasqueira.'),
+  m('maquiagem', 'Smoky Blue', 'style-magazine-003', 'SmokyBlue', 'Port Gellhorn. No chão, perto da piscina.'),
+  m('maquiagem', 'Pop Star', 'style-magazine-007', 'PopStar', 'Abismo Key. Ao lado da cadeira, junto à porta do escritório.'),
+  m('maquiagem', '80s Pop Shimmer', 'style-magazine-020', '80sPopShimmer', 'Balsero. Na mesa de costura, com capa vermelha.'),
+  m('maquiagem', 'Tiger Eyes', 'magazine-060', 'TigerEyes', 'Stockyard. No armário branco do escritório.'),
+  m('cabelo-jason', 'Light Blonde Wavy Spikes', 'magazine-080', 'LightBlondeWavySpikes', 'Catalan Key. No sofá-cama ao lado da piscina.'),
+  m('cabelo-jason', 'Rose Buzz Cut', 'style-magazine-006', 'RoseBuzzCut', 'Balsero. Na mesa de centro, embaixo da lata.'),
+  m('cabelo-jason', 'Rainbow Leopard Buzz Cut', 'style-magazine-009', 'RainbowLeopardBuzzCut', 'Bayside. Na mesa de xadrez, perto do trailer Déjà Brew.'),
+  m('cabelo-jason', 'Platinum Undercut Mullet', 'style-magazine-014', 'PlatinumUndercutMullet', 'Port Gellhorn. No chão da varanda, perto do cooler azul.'),
+  m('cabelo-jason', 'Green & Red Shards Buzz Cut', 'style-magazine-017', 'GreenRedShardsBuzzCut', 'Southside. No chão, ao lado da porta dupla.'),
+  m('cabelo-jason', 'Blonde-Brown Side Part Curtains', 'style-magazine-019', 'BlondeBrownSidePartCurtains', 'Ocean Beach. Piscina no teto do hotel The Emerald: elevador pelo saguão.'),
+  m('cabelo-jason', 'Red Braided Cornrows Top Knot', 'magazine-036', 'RedBraidedCornrowsTopKnot', 'Key Lento. No terraço da casa hexagonal, no chão.'),
+  m('barba', 'Square Goatee', 'magazine-034', 'SquareGoatee', 'Key Lento. Na cama verde do trailer.'),
+  m('barba', 'Cowboy Horseshoe Mustache', 'magazine-059', 'CowboyHorseshoeMustache', 'Watson Bay. Na cadeira de vime do quarto.'),
+  m('barba', 'Van Dyke', 'magazine-089', 'VanDyke', 'Decor District. No centro comercial, no muro de mármore da fonte.'),
+  m('barba', 'Mutton Chops', 'style-magazine-001', 'MuttonChops', 'Watson Bay. No aparador do saguão do Plaza Island Motel.'),
+  m('barba', 'Lumberjack', 'style-magazine-005', 'Lumberjack', 'Balsero. No meio do sofá do trailer.'),
+  m('barba', 'Hipster Mustache', 'style-magazine-016', 'HipsterMustache', 'Tequesta. No terraço do hotel, na ponta do sofá bege.'),
+];
+/** Brincos e piercings, vendidos nos estúdios de tatuagem. */
+export const PIERCINGS = ['LuciaEarlobeGiantHoopSetGoldSilver', 'LuciaEarlobeTwistHoopsStudsGoldDiamond', 'LuciaEarlobeHoopSetStudsSilverDiamond', 'JasonEarlobeStudsGoldBlackDiamond', 'JasonEarlobeHuggieHoopsGold'].map(x => `TattooParlor-GTAVI-${x}.jpg`);

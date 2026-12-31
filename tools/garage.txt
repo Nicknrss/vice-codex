@@ -1,0 +1,55 @@
+# onde: Nome | onde costuma aparecer. Texto nosso, a partir das seções Locations da gta.wiki
+APOC | Comum em Ocean Beach.
+Akane | Comum em Key Lento.
+FR36 | Aparece bastante em Key Lento.
+Hustler (1932) | Fica com você ao terminar Dubious Provenance, na garagem do Benedict Halifax. Versões já modificadas costumam aparecer em frente à Stockyard Speedshop.
+Ruiner (1982) | Aparece bastante em Port Gellhorn, inclusive uma versão surrada com kit off-road no trânsito da via principal.
+Deviant (1972) | Faz parte da coleção do Wyman, só na Ultimate Edition.
+Dominator ASP | Há um vermelho na Walker Farm.
+Dominator GT | Roda no trânsito de Key Lento.
+Ganado (1970) | É o carro do Jason: fica na casa dele durante o Capítulo 1, até Home Sweet Home. Depois da história, volta na garagem do Brian, em Hamlet.
+Gauntlet Hellfire | Aparece em Capri.
+Hermes (1950) | A versão Cuban Hermes está num contêiner SCOOP em Draper Island.
+Slamvan (1956) | Pode aparecer no autódromo de Gellhorn quando o tema do dia é hot rod.
+Blast | Comum nas Keys, principalmente em Key Lento, e em Vice Beach.
+Wastelander | Fica no Thrillbilly Mud Club e em Grassrivers, perto dos esconderijos dos Kingfishers.
+Bogan | Comum em Key Lento.
+Bison 1800 | Bem comum em toda Leonida, principalmente nas Keys.
+Feroci (1998) | Comum em Key Lento, principalmente na Sunbelt Highway.
+Jugular | A versão Bloodless Jugular está numa garagem em Belville.
+Lowline | Comum no centro de Vice City e perto do aeroporto.
+Sugoi | Roda por toda Vice City.
+Carbonizzare | Aparece na região de Vice City.
+Growler | Aparece no centro de Vice City, mais à noite. O rosa da Vanessa fica com você no Capítulo 3, depois de acessar o laptop dela.
+Sultan | Aparece em Vice City e Port Gellhorn, e no autódromo de Gellhorn quando o tema é esportivo.
+Cheetah (1995) | Dá para alugar um por $2.500 em frente ao Y Hotel.
+Tempesta | Dá para alugar um por $2.500 em frente ao Y Hotel.
+Infernus (1996) | Costuma estar nas entradas das casas de Rialto Islands, Starfish Island e norte de Capri. Às vezes aparece parado pela polícia em Ocean Beach ou no centro.
+Thrax | O azul do Andrew Node fica na mansão dele em Starfish Island, sem rastreador. Você chega nele seguindo as marcas do grupo No Flushers. Registrar custa $70.000.
+Zorrusso | Costuma ficar estacionado na porta de boates como a NINE1NINE e a The Vault.
+Dorado | Aparece na Sunbelt Highway, em Key Lento.
+Boxville | Comum no trânsito de Rockridge.
+Burrito (1998) | O da Bugstars fica sempre no primeiro nível do estacionamento subterrâneo do Decor District.
+Shuttle | Roda em Key Lento. Também aparece no aeroporto e em frente aos hospitais.
+Speedo | As da FlyUS ficam na pista do aeroporto de Vice City.
+Youga XL (1979) | Aparece no posto 24/7 de Key Lento e, bem surrada, em Balsero.
+Enduro (1972) | Várias em frente à Burnout Scooters. No Capítulo 1 há uma verde-oliva na casa do Jason.
+Nimbe | Comum em Vice City, principalmente em Bayside.
+Street Blazer | Vários em frente à Burnout Scooters, em Port Gellhorn. A gangue PTT Youngin$ também usa.
+Alvino V1 | Costuma estar em frente ao apartamento do Tyrone, em La Perle.
+Zombie Bobber | Comum em Ambrosia e com o motoclube Final Chapter. A versão Malibu é o prêmio do portal da Vice City de 2002.
+Airtug | Vários no aeroporto de Vice City e um perto do hangar do Kyle McKittrick, em Frogswater.
+Lifta | Fica no porto, no aeroporto de Vice City e na base Mile Zero.
+# estilo: oficina: nomes. Nossa sugestão pelo tipo do carro
+= retro: Stanier (1955); Bobcat 500 (1955); Coquette (1964); Comet (1988); Sentinel (1985); Blista (1985); Sungrazer (1961); Mamba GT (1964); Parkland (1971); Woodland (1985); Youga (1974); Youga XL (1979); Moocher (1983); Journey (1978); Reclaimer (1970); Kit Car; Stanier (1998); Emperor (1985); Grouse (1992); Lasso (1990); Schutzen; Spritz
+= tuner: 8F Drafter; Akane; APOC; Arcturus (1993); Cypher; FR36; Futo (1985); Penumbra; Penumbra FF (1997); Vectre; Sultan; Feroci (1998); Asterope GZ; Chavos XS; Intruder; Animus; Jugular; Vivanite; Elegy (1990); V-STR; Bogan; Impaler (2020); Primo; Transient
+= luxury: Paragon; Windsor Drop; Raiden; Tailgater S; Baller; Baller ST-D; Rebla GTS; Jubilee; Toros; Astron; Aleutian; Landstalker XL; Gresley XT; Granger; Granger 3600LX; Montagne; Montagne XL; Neon; Greta; PMP 700; Schafter S; Schafter V12; Cavalcade XL; Dorado; Dubsta; XLS
+= muscle: Deviant (1972); Dominator; Dominator ASP; Dominator GT; Dominator (1965); Ganado (1970); Gauntlet Custom (1969); Phoenix (1977); Picador (1972); Stallion (1968); Transgressor (1967); Tulip (1972); Tulip M-100 (1978); Vamos (1974); Vigero ZX Convertible; Ruiner (1982)
+= hotrod: Hustler (1932); Slamvan (1956); Yosemite (1967); Hermes (1950)
+= lowriders: Chino (1965); Devanity (1959); Manana (1977)
+= race: Carbonizzare; Comet S2; Coquette; Coquette D10; Growler; Cheetah (1995); Emerus; Furia; Infernus (1996); Itali RSX; Tempesta; Thrax; Vitello; Zorrusso; Banshee
+= offroad: Blast; Dominator Buggy (1967); Marshall; Outlaw; Swamp Blaster; Wastelander; Bandito (1977); Bobcat XL (1984); Caracara 4x4; Contender; Montagne Pickup; Rebel (1984); Reclaimer; Riata; Riata (1970); Sandking XL; Sandking XT; Walton (1981); Yosemite 1500; Crawler (1982); Kamacho; Mesa; Bison; Bison 900 (1995); Bison 1800; Bison 3800; Hellion (1995)
+= vinyl: Boxville; Burrito (1998); Rumpo; Shifter; Shuttle; Sojourn; Speedo; Trotter (1995)
+= dirtbike: Aphid; Cliffhanger (1972); Enduro (1972); Manchez; Sanchez; Street Blazer; Verus
+= sportbike: Alvino V1; Boomazoom; Carbon RS; Double-T; Fan-E; FCR 1000; Lectro; Nimbe; Ragno; SFB 1000
+= chopper: Avarus; Esskey; Nightblade; Sovereign 107; Zombie Bobber

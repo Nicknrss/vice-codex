@@ -1,0 +1,29 @@
+name: "Arma, veículo, código ou mod / Weapon, vehicle, code or mod"
+description: "Algo que falta nas listas do Codex."
+labels: ["new-item"]
+body:
+  - type: markdown
+    attributes:
+      value: "O jeito mais fácil é pelo app ou pelo site, em **Comunidade**: ele preenche quase tudo. Any language is fine. **Nunca anexe o seu save: ele é pessoal.**"
+  - type: input
+    id: name
+    attributes: { label: "Nome / Name", description: "Em poucas palavras, o que é." }
+    validations: { required: true }
+  - type: input
+    id: nature
+    attributes: { label: "É novo? / Is it new?", description: "É novo, completa algo que o Codex já tem ou corrige um erro." }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "Detalhes / Details", description: "Onde achou ou em qual loja vende, e por quanto. De um código: o que ele abre." }
+    validations: { required: true }
+  - type: input
+    id: spoiler
+    attributes: { label: "Tem spoiler? Qual? / Spoilers? Which?", description: "Da história, de um enigma ou de uma recompensa. O que é spoiler fica escondido até a pessoa abrir." }
+    validations: { required: true }
+  - type: textarea
+    id: images
+    attributes: { label: "Fotos ou vídeo / Pictures or video", description: "Cole (Ctrl+V) ou arraste aqui: onde fica no mapa do jogo e como é de perto." }
+  - type: textarea
+    id: data
+    attributes: { label: "Dados do app / Details from the app", description: "Preenchido pelo app. Deixe como está.", render: text }

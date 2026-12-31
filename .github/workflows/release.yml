@@ -1,0 +1,64 @@
+# Monta o app para Windows, Linux e Mac. Uma tag v* também cria a versão, como rascunho, com os arquivos.
+name: Instaladores
+on:
+  push: { tags: ['v*'] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: Windows, bundles: nsis }
+          - { os: ubuntu-22.04, name: Linux, bundles: 'appimage,deb,rpm' }
+          - { os: macos-latest, name: Mac-Apple, bundles: 'app,dmg' }
+          - { os: macos-15-intel, name: Mac-Intel, bundles: 'app,dmg' }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev patchelf xdg-utils libfuse2 rpm
+      - run: npm ci
+      - name: Ajudante dos consoles
+        run: |
+          pip install -r consoles/requirements.txt
+          (cd consoles && python -m unittest test_consoles)
+          python consoles/build.py
+      - name: Testes
+        run: node tools/notes.mjs && npm run build && cd src-tauri && cargo test
+      - name: App
+        env: { APPIMAGE_EXTRACT_AND_RUN: '1' }
+        run: npx tauri build --bundles ${{ matrix.bundles }}
+      - name: Nomes fixos, usados pelo site e pelo atualizador
+        run: |
+          mkdir out
+          cd src-tauri/target/release/bundle
+          for f in nsis/*-setup.exe appimage/*.AppImage deb/*.deb rpm/*.rpm dmg/*.dmg; do
+            [ -f "$f" ] || continue
+            case "$f" in
+              *-setup.exe) n=VIce-Codex-Windows-setup.exe ;;
+              *.dmg) n=VIce-Codex-${{ matrix.name }}.dmg ;;
+              *) n=VIce-Codex-Linux.${f##*.} ;;
+            esac
+            cp "$f" "$GITHUB_WORKSPACE/out/$n"
+          done
+          ls -la "$GITHUB_WORKSPACE/out"
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.name }}', path: out/*, if-no-files-found: error }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/notes.mjs > notas.md
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: gh release create "$GITHUB_REF_NAME" out/* --draft --title "$(node tools/notes.mjs --title)" --notes-file notas.md
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }

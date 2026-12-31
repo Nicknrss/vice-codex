@@ -1,0 +1,76 @@
+{
+  "identifier": "default",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://github.com/*"
+        },
+        {
+          "url": "https://gta.wiki/*"
+        },
+        {
+          "url": "https://pywel-codex.github.io/*"
+        },
+        {
+          "url": "https://en.wikipedia.org/*"
+        },
+        {
+          "url": "https://commons.wikimedia.org/*"
+        },
+        {
+          "url": "https://portwatch-vi.xyz/*"
+        },
+        {
+          "url": "https://www.powerpyx.com/*"
+        },
+        {
+          "url": "https://allthings.how/*"
+        },
+        {
+          "url": "https://www.keengamer.com/*"
+        },
+        {
+          "url": "https://playday.one/*"
+        },
+        {
+          "url": "https://thedroidguy.com/*"
+        },
+        {
+          "url": "https://nerdschalk.com/*"
+        },
+        {
+          "url": "https://www.microsoft.com/link*"
+        },
+        {
+          "url": "https://garlicsaves.com*"
+        },
+        {
+          "url": "https://www.thegamer.com/*"
+        },
+        {
+          "url": "https://timesaver.gg/*"
+        },
+        {
+          "url": "https://openleonida.com/*"
+        },
+        {
+          "url": "https://gamerant.com/*"
+        },
+        {
+          "url": "https://www.gamesradar.com/*"
+        },
+        {
+          "url": "https://lexip.co/*"
+        }
+      ]
+    }
+  ]
+}

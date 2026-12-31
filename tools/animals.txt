@@ -1,0 +1,258 @@
+# espécie | grupo | nome em português | nome do ponto no mapa (regex) | onde procurar, com nossas palavras
+# grupos: H caça, P pesca, M mamíferos, C cães e gatos, R répteis e anfíbios, A aves, Q aquáticos, E mutantes e secretos
+alligator_american|H|Aligátor-americano|Área de caça de (Grassrivers|Pelican|Big Pine)|O mais fácil dos grandes: canais e margens de Grassrivers. Fica quase todo submerso, então olhe a linha d'água.
+alligator_rare_albino|H|Aligátor albino|^Alig.tor(es)?(-americano)? albino|Branco, na água rasa dos pântanos. Se não aparecer, vá para longe e volte: o surgimento é sorteado.
+bear_americanblack|H|Urso-negro|Zona de caça de (Grayson|Moreau)|Nas matas do norte. Atire de longe: ele corre mais do que você.
+crocodile_american|H|Crocodilo-americano|Área de caça de Bobcat|Gosta de água salgada, ao contrário do aligátor: procure no litoral sul e nas Keys.
+fox_americanred|H|Raposa-vermelha|Zona de caça de Moreau|Matas do norte. Tem a ponta da cauda branca.
+iguana_green_rare_blue|H|Iguana azul axântica|Iguanas? azul|Azul-elétrica. No sul, em canteiros, quintais e areia perto de água doce.
+turtle_floridabox|H|Tartaruga-de-caixa||Nos pântanos. Lenta: chegue perto e use a arma mais fraca.
+goose_canada|H|Ganso-do-canadá||Lagos e gramados, até na cidade. Avança quando você chega perto.
+toad_cane|H|Sapo-cururu||Beira de água, no pântano e no litoral. Sai mais à noite.
+snake_corn|H|Cobra-do-milho||Escamas avermelhadas. No chão da mata e perto da costa; não tem veneno.
+snake_easterncoral|H|Cobra-coral||Mata e litoral. O veneno mata: atire de longe.
+rabbit_easterncottontail|H|Coelho-de-cauda-de-algodão||Em quase toda área de mata. Foge rápido; atire parado.
+snake_easterndiamondbackrattle|H|Cascavel-diamante||O chocalho denuncia. Mata seca e litoral.
+squirrel_easterngray|H|Esquilo-cinzento||Em parques e matas, no pé das árvores.
+skunk_easternspotted|H|Gambá-malhado||Sai à noite, na mata e perto de casas no interior.
+opossum_virginia|H|Gambá-de-gloriana||Noturno. Revira lixo na cidade e no interior.
+fox_rare_golden|H|Raposa-dourada|Raposa dourada|Matas do norte. Rara: pode pedir várias visitas.
+fox_gray|H|Raposa-cinzenta||Mata e pântano, em quase todo o estado.
+iguana_green|H|Iguana-verde||Praga do sul: Keys, canais e bairros quentes, tomando sol de dia.
+turtle_rare_gulfcoast|H|Tartaruga-de-caixa da costa do Golfo|costa do Golfo|Casco laranja vivo, nos pântanos e perto de água.
+bobcat_rare_black|H|Lince-negro de Leonida|Lince-pardo negro|Entre o anoitecer e o amanhecer, na mata.
+bobcat_florida|H|Lince de Leonida|Lince-pardo de Leonida|Caça do anoitecer ao amanhecer na mata.
+panther_rare_black|H|Pantera-negra de Leonida|Pantera-negra de Leonida|Mata fechada. Só se vê quando já está perto: leve um rifle com mira.
+snake_cottonmouth|H|Boca-de-algodão||Cobra venenosa do pântano, de corpo grosso com faixas escuras.
+snake_floridaking|H|Cobra-rei de Leonida||Mata e campo baixo. Faixas amarelas no corpo marrom.
+panther_florida|H|Pantera de Leonida||Mata e pântano. Ataca: guarde distância.
+turkey_floridawild|H|Peru-selvagem||Mata e campos do norte, em grupo.
+turkey_male_rare_white|H|Peru-selvagem branco|Peru-selvagem branco|Variante branca, no meio dos perus comuns.
+rabbit_marsh|H|Coelho-do-brejo||Litoral sul e brejos. Orelhas mais curtas que as do outro coelho.
+duck_rare_colorful|H|Pato-mosaico|Pato-mosqueado mosaico|No meio dos patos comuns, em lagos e canais. Chegue a pé.
+duck_mottled|H|Pato-mosqueado||Qualquer lago ou canal de água doce.
+monitor_nile|H|Monitor-do-nilo||Lagarto enorme dos pântanos. O couro é duro: mire na cabeça.
+armadillo_ninebanded|H|Tatu-galinha||Matas do norte. Corre mais do que parece.
+otter_northamericanriver|H|Lontra-de-rio||Rios e pântanos.
+raccoon_rare_albino|H|Guaxinim albino|Guaxinim albino|À noite, perto de lixo, garagens e lojas.
+coyote_rare_northernblack|H|Coiote-negro||Mata e pântano, no meio dos comuns.
+coyote|H|Coiote||Anda em bando na mata e no pântano.
+raccoon_northern|H|Guaxinim||À noite, em qualquer lixeira.
+coyote_rare_northernsilver|H|Coiote-prateado|Coiote prateado|Um bom ponto é o bosque a oeste de Grayson.
+nutria|H|Nútria||Parece um rato gigante. Pântano, na beira d'água.
+deer_whitetailed_male_rare_piebald|H|Veado malhado|Veado-de-cauda-branca malhado|Macho branco e marrom, pastando em campo aberto cercado de mata.
+muskrat_roundtailed|H|Rato-almiscarado||Pântano e água doce. Pequeno: use a W-22.
+turtle_floridasnapping|H|Tartaruga-mordedora||Pântano, parada na água rasa. A mordida machuca.
+turtle_floridasoftshell|H|Tartaruga-de-casco-mole||Pântano. O focinho comprido aparece fora d'água.
+rabbit_rare_whiteblack|H|Coelho manchado de fuligem|fuligem|Preto e branco. Procure na grama durante o dia.
+caiman_spectacled|H|Jacaretinga||Pântanos, junto dos aligátores, menor que eles.
+boar_rare_spotted|H|Javali malhado|Javali malhado|Aparece junto com javalis comuns.
+iguana_green_rare_red|H|Iguana super-vermelha|super-vermelha|Beira de estrada, arbustos e Key Lento.
+otter_rare_white|H|Lontra-de-rio branca|Lontra-de-rio( |-).*branca|Na água ou na margem dos rios.
+group_deer_whitetailed|H|Veado-de-cauda-branca|Veado-de-cauda-branca macho|Mata, pântano e campo baixo. Assusta fácil: chegue agachado e contra o vento.
+boar_wild|H|Javali|Zona de caça de Grayson|Mata e pântano, mais à noite. Parte para cima.
+caiman_rare_albino|H|Jacaretinga albino||Pântanos. É alvo do painel 12 do Bret.
+fox_rare_black|H|Raposa-negra||Mata. É alvo do painel 5 do Bret.
+alligator_legendary_swamp|H|Aligátor do pântano (lendário)|Alig.tor do p.ntano único|
+bear_americanblack_legendary|H|Urso-negro (lendário)|Urso único|
+boar_legendary|H|Javali (lendário)|Javali único|
+coyote_legendary|H|Coiote (lendário)|Coiote único|
+crocodile_legendary|H|Crocodilo (lendário)|Crocodilo único|
+deer_legendary|H|Veado (lendário)|Veado lendário|
+fox_legendary|H|Raposa-branca (lendária)|Raposa branca única|
+panther_legendary|H|Pantera (lendária)|Pantera única|
+eel_american|P|Enguia-americana|Enguia-americana|
+spadefish_atlantic|P|Enxada-do-atlântico|Enxada-do-atl|
+mackerel_atlanticspanish|P|Cavala-espanhola|Cavala-espanhola|
+tarpon_atlantic|P|Tarpão|Tarp.o|
+herring_atlanticthread|P|Sardinha-bandeira|Arenque-do-atl|
+drum_black|P|Corvina-preta|Corvina-preta|
+grouper_black|P|Garoupa-preta|Garoupa-preta|
+bluegill_generic|P|Peixe-sol-azul|Peixe-sol-azul|
+grunt_bluestriped|P|Roncador-listrado|Roncador|
+catfish_channel|P|Bagre-do-canal|gato-do-canal|
+cobia_generic|P|Bijupirá|Bijupir|
+snook_common|P|Robalo|Robalo-comum|
+barracuda_great|P|Barracuda|Barracuda|
+jack_greateramber|P|Olho-de-boi|Olho-de-boi|
+eel_greenmoray|P|Moreia-verde|Moreia-verde|
+hogfish|P|Peixe-porco|Peixe-porco|
+chubsucker_lake|P|Chupa-pedra do lago|Chupa-pedras|
+bass_largemouth|P|Black bass|Black bass|
+gar_florida|P|Peixe-agulha de Leonida|Peixe-agulha|
+porgy_littlehead|P|Pargo-de-cabeça-pequena|cabeça-pequena|
+dolphinfish_common|P|Dourado-do-mar|Dourado$|
+snapper_northern_red|P|Pargo-vermelho|(Pargo|luciano)-vermelho|
+permit_generic|P|Pampo-galhudo|Pampo-galhudo|
+lionfish_red|P|Peixe-leão|Peixe-le|
+sunfish_redbreast|P|Peixe-sol-de-peito-vermelho|peito-vermelho|
+pickerel_redfin|P|Lúcio-de-barbatana-vermelha|L.cio|
+bass_rocksea|P|Robalo-das-rochas|Robalo-das-rochas|
+salt_fish|P|Peixe-salgado|Peixe-salgado|Um peixe estranho, com um ponto conhecido.
+sugarfish|P|Peixe-doce|Peixe-doce|Um peixe estranho, com um ponto conhecido.
+eel_spottedmoray|P|Moreia-pintada|Moreia-pintada|
+parrotfish_stoplight|P|Peixe-papagaio|papagaio|
+bass_striped|P|Robalo-riscado|Robalo-riscado|
+grouper_tiger|P|Garoupa-tigre|Garoupa-tigre|
+tuna_yellowfin|P|Atum-albacora|albacora|
+snapper_yellowtail|P|Pargo-de-cauda-amarela|cauda-amarela|
+goat_alpine|M|Cabra-alpina||Fazendas do interior. Dá cabeçada em quem chega perto.
+horse|M|Cavalo quarto-de-milha||Haras e fazendas, atrás das cercas.
+bat_bigbrown|M|Morcego-marrom||À noite, em volta de postes, pontes e cavernas.
+dolphin_bottlenose|M|Golfinho-nariz-de-garrafa||Mar aberto e baías. Acompanha barcos.
+dolphin_shortbeakedcommon|M|Golfinho-comum||Mar aberto, mais longe da costa.
+rat_brown|M|Rato-marrom||Becos, lixeiras e galerias da cidade.
+chimpanzee_western|M|Chimpanzé||Em cativeiro, não na natureza.
+sheep_gulfcoast_female|M|Ovelha||Fazendas do interior.
+group_holstein_cattle|M|Vaca holandesa||Fazendas de leite, como a Howe Dairy.
+mouse|M|Camundongo||Dentro de casas velhas e depósitos.
+whale_humpback|M|Baleia-jubarte|Baleia-jubarte|Em mar aberto. Leve equipamento de mergulho.
+manatee_florida|M|Peixe-boi|Peixes-boi|Canais e rios calmos. Não machuque.
+orca|M|Orca||Mar aberto e profundo.
+pig_americanyorkshire|M|Porco||Chiqueiros das fazendas.
+macaque_rhesus|M|Macaco-rhesus||Matas perto de rios, em bando.
+whale_sperm|M|Cachalote||Mar aberto e profundo.
+monkey_whiteheadedcapuchin|M|Macaco-prego||Em cativeiro ou como bicho de estimação.
+tiger_bengal|M|Tigre-de-bengala|Tigre|Em jaulas de gente rica ou de criadores. Solto, ataca.
+polarbear|E|Urso-polar||Está nos arquivos do jogo; ninguém confirmou onde vê-lo.
+cat_americanshorthair|C|Gato americano de pelo curto||
+cat_balinese|C|Gato balinês||
+cat_bengal|C|Gato-de-bengala||
+cat_blotchedtabby|C|Gato tigrado manchado|Gato tigrado manchado|
+cat_bombay|C|Gato bombaim||
+cat_mainecoon|C|Bullworth de pelo longo||
+cat_calico|C|Gato cálico||
+cat_chocolatelonghair|C|Gato chocolate de pelo longo||
+cat_creamlonghair|C|Gato creme de pelo longo||
+cat_gingerlonghair|C|Gato laranja de pelo longo||
+cat_gingertabby|C|Gato laranja tigrado||
+cat_mackereltabby|C|Gato tigrado listrado||
+cat_persian|C|Gato persa||
+cat_ragdoll|C|Gato ragdoll||
+cat_redtabby|C|Gato tigrado vermelho||
+cat_russianblue|C|Gato azul-russo||
+cat_stripedtabby|C|Gato de listras||
+cat_feral|C|Gato de rua||
+dog_americanpitbullterrier|C|Pit bull||
+dog_americanfoxhound|C|Foxhound-americano||
+dog_australianshepherd|C|Pastor-australiano||
+dog_belgianmalinois|C|Pastor-belga malinois||
+dog_bordercollie|C|Border collie||
+dog_boxer|C|Boxer||
+dog_catahoulacur|C|Catahoula||
+dog_chihuahua|C|Chihuahua||
+dog_dobermanpinscher|C|Dobermann||
+dog_frenchbulldog|C|Buldogue-francês||
+dog_germanshepherd|C|Pastor-alemão||
+dog_carolina|C|Cão-de-gloriana||
+dog_labradorretriever|C|Labrador||
+dog_maltese|C|Maltês|Maltês|
+dog_rottweiler|C|Rottweiler||
+dog_standardpoodle|C|Poodle|Poodle|
+dog_yorkshireterrier|C|Yorkshire||
+frog_americanbull|R|Rã-touro||Lagos e brejos. Ouça o coaxar grave à noite.
+tortoise_gopher|R|Jabuti-gopher||Terreno seco e arenoso, perto de tocas.
+frog_americangreentree|R|Perereca-verde||Folhas e paredes perto da água, à noite.
+turtle_greensea|R|Tartaruga-verde||Mar raso, recifes e praias.
+frog_southernleopard|R|Rã-leopardo||Beira de lagos e valas.
+toad_southern|R|Sapo-do-sul||Quintais e jardins, à noite.
+snake_burmesepython|H|Píton-birmanesa|P.ton|Invasora dos pântanos do sul. Uma sempre está no porta-malas de um carro marcado no mapa.
+anhinga|A|Biguatinga||Seca as asas em galhos na beira d'água.
+owl_americanbarn|A|Coruja-das-torres||À noite, em celeiros e torres.
+crow_american|A|Corvo||Em toda parte.
+flamingo_american|A|Flamingo||Água rasa e parques do sul.
+finch_american_gold|A|Pintassilgo||Campos e jardins.
+duck_americanpekin|A|Pato-de-pequim||Lagos de parque e fazendas.
+robin_american|A|Tordo-americano||Gramados e quintais.
+ibis_whiteamerican|A|Íbis-branco||Gramados, praias e pântanos, em bando.
+pelican_americanwhite|A|Pelicano-branco||Baías e lagos grandes.
+eagle_bald|A|Águia-careca||No alto das árvores perto da água.
+chickadee_carolina|A|Chapim||Matas do norte.
+vulture_black|A|Urubu||Em volta de bicho morto na estrada.
+jay_floridablue|A|Gaio-azul||Quintais e matas.
+parrot_blueyellowmacaw|A|Arara-canindé||Bairros arborizados e viveiros.
+tern_caspian|A|Trinta-réis-grande||Praias e píeres.
+loon_common|A|Mobelha||Lagos e baías calmas.
+caracara_crested|A|Carcará||Campos abertos do interior.
+chicken_cubalaya|A|Galo cubalaya||Solto em quintais e ruas de bairro.
+cormorant_doublecrested|A|Biguá||Píeres, boias e postes na água.
+pelican_easternbrown|A|Pelicano-pardo||Píeres e marinas.
+owl_easterngreathorned|A|Corujão-orelhudo|Coruj.o|À noite, em árvores altas e torres.
+ibis_glossy|A|Íbis-preto||Brejos rasos.
+eagle_golden|A|Águia-real||Terreno alto do norte.
+heron_greatblue|A|Garça-azul-grande||Parada na água rasa, em todo o estado.
+egret_great|A|Garça-branca||Canais e brejos.
+gull_americanherring|A|Gaivota-prateada||Praias e portos.
+finch_house|A|Tentilhão||Jardins e fachadas.
+sparrow_house|A|Pardal||Cidade.
+peafowl_indian_male|A|Pavão|Pav|Solto em bairros ricos e jardins.
+killdeer_generic|A|Borrelho||Chão de cascalho e campos.
+gull_laughing|A|Gaivota-alegre||Praias.
+chicken_leghorn|A|Galinha leghorn||Galinheiros das fazendas.
+frigatebird_magnificent|A|Fragata||Alto, sobre as Keys e o mar.
+parakeet_monk|A|Caturrita||Em bando, com ninhos em postes.
+oriole_baltimore|A|Corrupião-laranja||Copas de árvores.
+cardinal_northern|A|Cardeal||Quintais e matas.
+gannet_northern|A|Atobá-do-norte||Mar aberto, mergulhando.
+mockingbird_northern|A|Sabiá-imitador||Cidade e jardins.
+oriole_orchard|A|Corrupião-dos-pomares||Pomares do interior.
+falcon_americanperegrine|A|Falcão-peregrino||No alto dos prédios do centro.
+gallinule_americanpurple|A|Frango-d'água-azul||Sobre as folhas dos lagos.
+woodpecker_redbellied|A|Pica-pau-de-barriga-vermelha||Troncos em matas e parques.
+woodpecker_redcockaded|A|Pica-pau-de-topete||Pinheirais do norte.
+parrot_redcrowned|A|Papagaio-de-coroa-vermelha||Bairros arborizados, em bando.
+hawk_redshouldered|A|Gavião-de-ombro-vermelho||Matas perto da água.
+hawk_redtailed|A|Gavião-de-cauda-vermelha||Postes e campos.
+pigeon_rock|A|Pombo||Cidade.
+spoonbill_roseate|A|Colhereiro||Rosa, na água rasa dos pântanos.
+sanderling|A|Maçarico-branco||Corre na beira das ondas.
+parrot_scarletmacaw|A|Arara-vermelha||Viveiros e bairros arborizados.
+jay_scrub|A|Gaio-do-mato||Vegetação baixa e seca.
+oriole_spotbreasted|A|Corrupião-pintado||Jardins do sul.
+sandpiper_spotted|A|Maçarico-pintado||Margens e pedras.
+heron_tricolored|A|Garça-tricolor||Brejos e mangues.
+swan_trumpeter|A|Cisne-trombeteiro||Lagos e campos de golfe.
+vulture_turkey|A|Urubu-de-cabeça-vermelha||Planando sobre estradas do interior.
+osprey_western|A|Águia-pescadora||Ninhos em postes na água.
+crane_whooping|A|Grou-americano||Campos alagados.
+stork_wood|A|Cabeça-seca||Pântanos.
+cockatoo_yellowcrested|A|Cacatua||Em gaiolas e viveiros.
+tuna_atlanticbluefin|Q|Atum-azul||Mar aberto.
+grouper_atlanticgoliath|Q|Mero||Naufrágios e recifes.
+sailfish_atlantic|Q|Peixe-vela||Mar aberto.
+stingray_atlantic|Q|Arraia||Fundo de areia, no raso.
+shark_blacktip|Q|Tubarão-galha-preta||Perto das praias.
+crab_blueland|Q|Caranguejo-azul-terrestre||Areia e mangue, em terra.
+shark_bull|Q|Tubarão-touro||Costa e foz de rios.
+ray_giantoceanicmanta|Q|Manta-gigante||Mar aberto.
+shark_hammerhead|Q|Tubarão-martelo||Mar aberto e recifes.
+carp_koi|Q|Carpa koi||Lagos de jardim.
+crab_floridastone|Q|Caranguejo-de-pedra||Pedras e píeres.
+jellyfish_moon|Q|Água-viva-da-lua||Mar raso.
+swordfish_northatlantic|Q|Espadarte||Mar aberto e fundo.
+shark_nurse|Q|Tubarão-lixa||Parado no fundo, em recifes.
+jellyfish_manowar|Q|Caravela-portuguesa||Boiando na superfície. Queima.
+ray_spottedeagle|Q|Raia-chita||Recifes e baías claras.
+shark_tiger|Q|Tubarão-tigre||Mar aberto. Ataca.
+damselfish_yellowtail|Q|Donzela-de-cauda-amarela||Recifes rasos.
+crocodile_mutated|E|Crocodilo mutante|mutantes?$|Na bacia de resfriamento da usina. Leve munição pesada.
+seagull_mutated|E|Gaivota mutante|Gaivota-prateada-americana mutante|Nada na bacia de resfriamento da usina.
+pelican_mutated|E|Pelicano mutante|Pelicano.*mutante|Na água, no ponto do mapa.
+duck_mutated|E|Pato mutante||O lugar ainda não foi confirmado.
+crab_mutated|E|Karkinos, o caranguejo gigante|Karkinos|Nasce depois do quebra-cabeça do Crab Lab. É um dos animais mais caros do jogo.
+dodo|E|Dodô||Está nos arquivos do jogo; ninguém confirmou onde vê-lo.
+cat_poi_baby|F|Gata de touca de bebê||No banheiro do quarto 14 do El Lado Soleado, em Little Cuba.
+cat_poi_discocp|F|Gato patriota||No leste do condado de Lummox. Tingido com as cores da bandeira.
+cat_poi_secrepc|F|Gato policial||No pomar do fazendeiro Scrumpy, em Manifest Canyon.
+dog_poi_cowboy|F|Chihuahua de caubói||No parque de golfe perto de Waning Sands.
+dog_poi_discoufohp|F|Buldogue alienígena||No quintal da Spaceship House, em Ambrosia.
+dog_poi_discohh|F|Poodle natalino||Atrás da Christmas House. Também rende um registro no WAiNK.
+dog_poi_discodho|F|Gertrude, a poodle||Junto à casa de cachorro, perto da piscina, em Capri.
+dog_poi_salon|F|Poodle diva||No Vice Decor District.
+dog_poi_rainbow|F|Poodle arco-íris||O lugar ainda não foi confirmado.
+dog_poi_policedressup|F|Poodle policial||O lugar ainda não foi confirmado.
+dog_poi_doodled|F|Labrador rabiscado||O lugar ainda não foi confirmado.
+dog_poi_badgroom|F|Maltês de cabelo chanel||O lugar ainda não foi confirmado.
+pig_poi_dress|F|Porca de vestido||O lugar ainda não foi confirmado.
+raccoon_poi_patriotic|F|Guaxinim patriota||O lugar ainda não foi confirmado.
+raccoon_poi_leonida|F|Guaxinim turista||O lugar ainda não foi confirmado.

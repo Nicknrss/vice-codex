@@ -1,0 +1,1 @@
+O ViceCodexConsoles é montado por consoles/build.py e vai junto no instalador. Ele não fica no repositório.

@@ -1,0 +1,242 @@
+/** O guia de cada meta dos 100%. A chave é o id da meta em completion.rs. Fatos conferidos nas fontes citadas; textos próprios. */
+import type { Page } from './types';
+
+type Goal = Omit<Page, 'id' | 'title'>;
+const FENCES: [string, string][] = [
+  ['Brian', 'Capítulo 1, depois de Lab Fees. Aceita drogas, joias e notas marcadas no depósito dele, mas paga pouco.'],
+  ['Donnie', 'Só no Capítulo 1.'],
+  ['Dunk', 'A partir do Capítulo 2. Compra de tudo no trailer e paga o mínimo.'],
+  ['Moses', 'A partir do Capítulo 2. Só veículos discretos e sem rastreador. Também conserta, pinta e registra.'],
+  ['Tyrone', 'A partir do Capítulo 3. O melhor preço para drogas, pago na hora.'],
+  ['Yasmani', 'A partir do Capítulo 3, depois de Boobie Time. O melhor preço para joias e dinheiro marcado.'],
+  ['Randy', 'A partir do Capítulo 3. Compra os carros da lista de desejos dele, os mais caros do jogo.'],
+  ['Kenton', 'Compra o que você tira do fundo do mar.'],
+];
+const ROBBERY = [
+  'Use máscara: sem ela, a testemunha e a câmera dão seu rosto à polícia.',
+  'Ameaçar não piora seu perfil criminoso; atirar em alguém, sim.',
+  'Câmera local dá para apagar no gravador da sala dos fundos. A que grava na nuvem, não: quebre antes de começar.',
+  'Troque de roupa e de carro logo depois. A polícia procura pela descrição.',
+];
+
+export const GOALS: Record<string, Goal> = {
+  'optional-tasks': {
+    intro: 'As tarefas opcionais são os trabalhos fora da história: favores, estranhos, linhas secundárias e pequenos assaltos.',
+    needs: [['Onde ver', 'Mapa do jogo, no livro cor-de-rosa. Marcador preto com letra rosa é opcional; ampulheta é por tempo limitado.'], ['Quando', 'O jogo só cobra a lista depois da história. Nenhuma tarefa perdível é exigida nos 100%.']],
+    steps: ['Faça primeiro tudo o que tiver ampulheta: some se você avançar a história.', 'Alterne entre Jason e Lucia: cada um recebe convites próprios.', 'Leia panfletos e cartazes em bares, postos e motéis. Várias linhas só começam por eles.', 'Fique de olho no celular: a próxima parte de uma linha chega por mensagem.'],
+    tips: ['Salve num espaço novo no começo de cada capítulo. O jogo não deixa repetir missões.'],
+    lists: [
+      { title: 'Pode perder para sempre', text: 'Não tiram os 100%, mas somem.', items: [["Get Shirley's Rum", 'Capítulo 1, antes de Tourist Trap. Compre o rum para a Shirley.'], ['Steal the Scooter', 'Capítulo 1, antes de Tourist Trap. Roube o scooter para a Shirley.'], ['Reparos na casa do Jason', 'Capítulo 1. Escada, telhado, parede do quarto e grade.'], ['Meditate with Lucia', 'Capítulo 1, depois de Down to Earth. De manhã, fale com a Lucia e siga até a varanda.'], ['Ring the Bell!', 'Capítulo 1, antes de Swamped. Beba com o Cal no Rusty Anchor e leve-o para casa.'], ['Race Against Yago', 'Capítulo 3, assim que o marcador com ampulheta surgir.'], ['This Is a Free Call From…', 'Capítulo 4, depois de Lawyer Up, com a Lucia. Busque a Shayna na prisão.'], ['Bad Driver!', 'Capítulo 4. Ache o Felipe: matar rende $20 mil; poupar rende um carro depois.']] },
+      { title: 'Capítulo 1', items: [['Compras e flores', 'Leve as compras para casa, compre flores e o colar da Lucia na The Siren’s Chest.'], ["Get Lucia's Clothes", "Busque as roupas dela com a Andy, no Manatee's Rest."], ['Get The Chop', 'Corte o cabelo ou a barba no Barnacle Beauties.'], ['Clock Out', 'Busque a Lucia no trabalho antes do horário.'], ['Find the Lost Drugs', 'Ache os pacotes do Donnie no pântano e venda.'], ["Donnie's Lost Drugs", 'Depois de Don Gone. O barco afundado fica perto de Corsair Key.'], ['Catch a Bigger Fish', 'Depois de Feng Shui. Pesque o que o Cal pede e mande a foto.'], ['Search the Dive Sites', 'Depois de Island Dreams. Os naufrágios do Kenton.']] },
+      { title: 'Capítulo 2', items: [['Skunk Apeology 101', 'Panfleto do Kirk em bares e postos. É a caçada ao Pé-Grande.'], ['Check Out McKittrick Farm', 'Panfleto do Kyle no Starlet Motel, em Port Gellhorn. São três partes.'], ['Steal Vehicles for Moses', 'Entregue carros sem rastreador na oficina.'], ['Veteran Hunted', 'Com o Jason, depois de Coffee Break. Abre as caçadas do Bret.'], ['Thrillbillies', 'Depois de Coffee Break. Linha do Billy: Twist Wrist, Smash Grab, Mall Rats, The Impaler e Hometown Heroes.'], ["Gellhorn's Missing Tourists", 'Cartaz de desaparecidos no Starlet Motel.'], ['Hit Avery Pawn e Hit Kingpin Bowling', 'Dois assaltos opcionais.'], ['Pick Up a Gun', 'Pegue uma arma na Gellhorn Outfitters.'], ['Impounded Vehicle', 'Recupere um veículo do pátio da polícia.']] },
+      { title: 'Capítulo 3', items: [['Join a Street Race', "Em Salton, depois de Dealer's Choice. Linha do Yago: Bumper to Bumper, Race Against Yago e Brother to Brother."], ['Climbing the Cellerichain', 'Com a Lucia, depois de Mami Knows Best e Car Service. Linha da Andy, em Belville.'], ["Yasmani's Jewelry Jobs", 'Abre as joalherias. Depois vêm ATM Jobs, Payday Loans Jobs e Tail the Security Van.'], ["Randy's Wish List", "Depois de Clonin' Keys, Makin' Gs. Leve os carros da lista."], ['Take Out Kitty Litter', 'Depois de Here, Kitty Kitty. Destrua os laboratórios para o Tyrone.'], ["Dunk's Robbery Tips", 'Depois de Slam Dunk. Dicas de assalto por toda Leonida.'], ['The Unknown Stuntman', 'Papa Audacity, no parque no sul de Ocean Beach.'], ['Dodos Rising', 'Ativistas no Oceanarium, em Catalan Key: Sisters of the Sea, Bring Out the Chimp, Twin Flames e Dodo, Rise!'], ['Get Your Wheels', 'Consiga um carro ao chegar em Vice City.']] },
+      { title: 'Capítulo 4', items: [['The Last Mile', 'Com o Jason, depois de Pool Day. Entregas aéreas do Pete no Sundown Private Airfield.'], ["Attend Eddie Acosta's Party", 'Vá sozinho ao endereço do convite.'], ["It's a Date!", 'Courtyard Bar, em Stockyard.'], ["That's Where The Money Is…", 'Depois de VCIA Takedown. Libera os cofres-fortes.']] },
+      { title: 'Escondidas', items: [['The Final Flush', 'Escaneie um panfleto #NoFlushers com o WAiNK e responda TRUTH.'], ["Retest Freddie's Defenses", 'Bunker ao norte de Lake Leonida. Paga $10 mil e libera o furacão.']] },
+      { title: 'Contam para Strangers & Freaks', text: 'A conquista pede oito linhas. Seis estão confirmadas.', items: [['Kirk', '3 missões do Pé-Grande'], ['Kyle McKittrick', '3 missões da fazenda'], ['Yago', '4 missões de corrida'], ['Pilot Pete', '5 missões e entregas'], ['Dr. Merle', 'The Final Flush'], ['Freddie', "Retest Freddie's Defenses"]] },
+    ],
+    spots: [{ title: 'Onde começam as linhas escondidas', cats: ['other'], types: ['Missão secundária', 'Estranhos'], match: /^(side-mission|strangers)-/ }],
+    sources: ['keen', 'wiki', 'map'],
+  },
+  gangs: {
+    intro: 'Bases de gangue com guardas, drogas e dinheiro. Limpe 39 das que existem em Leonida.',
+    needs: [['Personagem', 'Qualquer um, com ou sem parceiro.'], ['Leve', 'Colete, uma arma longa e silenciador se quiser entrar quieto.']],
+    steps: ['Pare longe e use o binóculo: marque os guardas antes de entrar.', 'Escolha um lado sem câmera e derrube os isolados primeiro.', 'Elimine ou afaste todos. A operação só conta quando a área fica limpa.', 'Abra as caixas amarelas, o cofre e as gavetas. Drogas e notas vão para a bolsa.', 'Saia e perca a polícia, se ela vier. Venda a carga para o receptador certo.'],
+    tips: ['A carga conta para as metas de drogas e de dinheiro marcado: não venda para quem paga pouco.', 'Mande o parceiro cobrir uma saída antes de começar.'],
+    spots: [{ title: 'Todas as operações', cats: ['gang'] }], photo: 'gang-operation-001', sources: ['map', 'wiki'],
+  },
+  banks: {
+    intro: 'Assaltos ao caixa dos bancos. Os pequenos têm uma ou duas agências por cidade; os grandes ficam em Vice City.',
+    needs: [['Libera', 'Depois de Credit Check, no Capítulo 3.'], ['Leve', 'Máscara, bolsa e o bloqueador de tinta (dye pack jammer). Sem ele, parte das notas sai marcada.']],
+    steps: ['Entre com a máscara e renda o gerente. Mantenha a mira nos reféns ou deixe o parceiro cuidando deles.', 'Esvazie as gavetas dos caixas. O alarme silencioso toca em pouco tempo.', 'Pegue também o que os clientes têm: conta para os desafios de roubo.', 'Saia pelos fundos se houver porta e troque de carro a duas quadras.', 'Venda o dinheiro marcado ao Yasmani.'],
+    tips: ROBBERY, spots: [{ title: 'Todos os bancos', cats: ['bank'] }], sources: ['map', 'wiki', 'power'],
+  },
+  vaults: {
+    intro: 'O cofre-forte é a parte trancada dos bancos: o assalto que mais paga, acima de $100 mil.',
+    needs: [['Libera', "Depois de That's Where The Money Is…, com o Yasmani, após VCIA Takedown (Capítulo 4)."], ['Leve', 'Máscara, silenciador e o parceiro com a segunda bolsa.']],
+    steps: ['Escolha um banco com cofre e espere o carro-forte chegar.', 'Siga o guarda que entra com a maleta. É ele quem abre o cofre.', 'Renda o guarda com a porta aberta, nunca antes.', 'Encha as duas bolsas. O dinheiro do cofre pesa: planeje a saída antes.', 'Fuja, troque de carro e guarde o dinheiro.'],
+    tips: ['São oito cofres para os 100%: um por banco. Repetir o mesmo não conta.', ...ROBBERY.slice(0, 2)],
+    spots: [{ title: 'Bancos', text: 'Nem toda agência tem cofre: a descrição de cada uma ajuda a escolher.', cats: ['bank'] }], sources: ['power', 'map'],
+  },
+  payday: {
+    intro: 'As sete lojas de empréstimo rápido, com balcão blindado e cofre nos fundos.',
+    needs: [['Libera', 'Capítulo 3, com os trabalhos do Yasmani.']],
+    steps: ['Entre de máscara e aponte para o atendente.', 'Passe para trás do balcão: arrombe a porta com um chute ou a pé de cabra.', 'Esvazie as gavetas e o cofre dos fundos.', 'Destrua a gravação, se for local, e saia.'],
+    tips: ROBBERY, spots: [{ title: 'As sete lojas', cats: ['payday'] }], sources: ['map', 'keen'],
+  },
+  smash: {
+    intro: 'Quebre as vitrines, encha a bolsa e corra. Vale para joalherias, casas de penhores e outras lojas de luxo. O jogo pede 34.',
+    needs: [['Penhores', 'Depois de Coffee Break (Capítulo 2).'], ['Joalherias', "Depois de Yasmani's Jewelry Jobs (Capítulo 3)."]],
+    steps: ['Entre com o rosto coberto e uma arma de impacto.', 'Quebre as vitrines mais caras primeiro: relógios e colares.', 'Cuide do segurança: mande deitar ou deixe com o parceiro.', 'Saia antes da polícia. São poucos segundos por vitrine.', 'Venda as joias ao Yasmani.'],
+    tips: ROBBERY, spots: [{ title: "Todos os Smash 'n' Grab", cats: ['smash'] }], sources: ['map', 'keen'],
+  },
+  holdups: {
+    intro: 'Assaltos a lojas de conveniência, bebidas, postos e lanchonetes. O jogo pede 50 lojas diferentes.',
+    needs: [['Personagem', 'Qualquer um. Com o parceiro, um vigia enquanto o outro pega o dinheiro.']],
+    steps: ['Cubra o rosto antes de entrar.', 'Aponte para o atendente até ele abrir o caixa.', 'Atendente numa cabine de vidro? O vidro é blindado: não atire. Vá até a porta da cabine e aperte Quadrado (PS5) ou X (Xbox) quando surgir KICK.', 'Lá dentro, abra o caixa com Triângulo (PS5) ou Y (Xbox).', 'Procure o cofre na sala dos fundos e o gravador das câmeras.', 'Saia e perca a polícia.'],
+    tips: [...ROBBERY, 'Lanchonetes e postos também contam e costumam ter menos segurança.', 'Dez lojas em cinco condados, em até 20 minutos, fecham o desafio Stick Up Spree.'],
+    spots: [{ title: 'Lojas de conveniência e bebidas', cats: ['store'] }], sources: ['chalk', 'map', 'power'],
+  },
+  'sold-vehicles': {
+    intro: 'Venda $ 200 mil em veículos roubados.',
+    steps: ['Roube um carro parado ou de alguém dirigindo.', 'Tire o rastreador ou escolha um carro antigo, sem ele. Moses não aceita carro rastreado.', 'Leve ao Moses, a um Pay ’n’ Spray ou, se estiver na lista, ao Randy.', 'Chegue inteiro: o valor cai com cada batida.'],
+    tips: ["A lista do Randy é o caminho mais rápido. Alguns carros passam de $20 mil, com bônus por entregar em bom estado.", 'Fazer $100 mil num dia fecha também o desafio Carjacking Pro.', 'Carros de Vice Beach e Starfish Island valem mais.'],
+    lists: [{ title: 'Quem compra', items: [FENCES[3], FENCES[6], ["Pay 'n' Spray", 'Compra a maioria dos carros comuns.']] }],
+    spots: [{ title: "Randy, Moses e Pay 'n' Spray", ids: ['fence-007', 'fence-009'], cats: ['fence'], types: ["Pay 'n' Spray"] }, { title: 'Carros da lista do Randy', cats: ['vehicle'], types: ['Pedido de veículo'] }], sources: ['power', 'map', 'keen'],
+  },
+  'sold-drugs': {
+    intro: 'Venda $ 100 mil em drogas. Você não compra: pega nas operações de gangue, laboratórios e caixas.',
+    steps: ['Limpe operações de gangue e laboratórios Kitty Litter. É onde há mais pacotes.', 'Guarde tudo na bolsa. Ela vai no porta-malas quando ficar cheia.', 'Espere o Capítulo 3 e leve ao Tyrone, que paga o melhor preço.', 'Evite confusão no caminho: se for preso, perde a carga.'],
+    tips: ['Se precisar de dinheiro cedo, o Brian e o Dunk compram, mas a mesma carga rende menos para a meta.'],
+    lists: [{ title: 'Quem compra', items: [FENCES[4], FENCES[0], FENCES[1], FENCES[2]] }],
+    spots: [{ title: 'Onde vender', ids: ['fence-012', 'fence-005', 'fence-006', 'fence-008'] }, { title: 'Laboratórios Kitty Litter', cats: ['kittylab'] }, { title: 'Operações de gangue', cats: ['gang'] }], sources: ['map', 'wiki'],
+  },
+  'sold-jewelry': {
+    intro: 'Venda $ 100 mil em joias, relógios e peças de luxo.',
+    steps: ["Faça os Yasmani's Jewelry Jobs para liberar as joalherias.", 'Quebre as vitrines nos Smash ’n’ Grab e pegue os relógios soltos pelo mapa.', 'Leve tudo ao Yasmani: ele paga o melhor preço.'],
+    tips: ['Penhores também têm joias e abrem antes, no Capítulo 2.'],
+    lists: [{ title: 'Quem compra', items: [FENCES[5], FENCES[0], FENCES[2]] }],
+    spots: [{ title: 'Onde vender', ids: ['fence-013', 'fence-005', 'fence-008'] }, { title: 'Joalherias e penhores para assaltar', cats: ['smash'] }, { title: 'Relógios de luxo', cats: ['watch'] }], sources: ['map', 'wiki'],
+  },
+  'sold-cash': {
+    intro: 'Venda $ 250 mil em dinheiro marcado: as notas manchadas ou rastreadas de bancos, caixas eletrônicos e carros-fortes.',
+    steps: ['Assalte bancos sem o bloqueador de tinta, caixas eletrônicos e carros-fortes. Eles dão dinheiro marcado.', 'Não tente gastar: ele fica na bolsa como mercadoria.', 'Leve ao Yasmani. O valor que ele paga é o que conta para a meta.'],
+    tips: ["Os Yasmani's ATM Jobs ensinam a arrancar o caixa eletrônico com um guincho."],
+    lists: [{ title: 'Quem compra', items: [FENCES[5], FENCES[0], FENCES[2]] }],
+    spots: [{ title: 'Onde vender', ids: ['fence-013', 'fence-005', 'fence-008'] }, { title: 'Bancos', cats: ['bank'] }, { title: 'Caixas eletrônicos para arrancar', cats: ['towatm'] }], sources: ['map', 'wiki'],
+  },
+  flamingos: {
+    intro: 'Flamingos de plástico recheados de cocaína, espalhados por jardins e praias. São 125; 100 bastam.',
+    steps: ['Procure o flamingo de jardim com o bico preto e branco. Os comuns não contam.', 'Quebre e pegue o pacote.', 'Marque como feito no mapa: o save guarda só a quantidade, não quais foram.'],
+    tips: ['O pacote também se vende: some na meta de drogas com o Tyrone.'], spots: [{ title: 'Todos os flamingos', cats: ['flamingo'] }], sources: ['map', 'wiki'],
+  },
+  cards: {
+    intro: 'Cartas colecionáveis em 18 coleções. Complete 15.',
+    steps: ['Escolha uma coleção e filtre por ela na lista abaixo.', 'Siga a descrição de cada ponto: muitas estão dentro de casas, gavetas ou carros.', 'Use o Foco dentro dos prédios para a carta brilhar.', 'Marque as que pegar.'],
+    tips: ['Três cartas em cada um dos cinco condados fecham também o desafio Collectible Cards.'], spots: [{ title: 'Todas as cartas', cats: ['card'] }], sources: ['map', 'wiki', 'power'],
+  },
+  waink: {
+    intro: 'Escaneie 100 marcos, curiosidades e esculturas com o app WAiNK do celular.',
+    steps: ['Abra o celular e o WAiNK.', 'Aponte para o lugar inteiro, de frente e a uma certa distância.', 'Espere a leitura terminar antes de baixar o celular.'],
+    tips: ['Os monumentos são os mais fáceis: ficam à vista e perto de estradas.', 'Se a leitura não começar, afaste-se um pouco: o objeto precisa caber na tela.'], spots: [{ title: 'Todas as leituras', cats: ['waink'] }], sources: ['map', 'power'],
+  },
+  books: {
+    intro: 'Revistas, livros e gibis. Leia 30 dos 34 conjuntos.',
+    steps: ['Pegue e abra a revista: só conta depois de lida.', 'Passe pelas caixas de troca de livros. Cada uma guarda um exemplar.', 'Olhe em salas de espera, banheiros e mesas de centro.'],
+    spots: [{ title: 'Revistas, livros e gibis', cats: ['magazine'] }, { title: 'Trocas de livros', cats: ['bookswap'] }], sources: ['map', 'wiki'],
+  },
+  underwater: {
+    intro: 'As 33 descobertas no fundo do mar: naufrágios, ruínas e instalações abandonadas. Todas contam.',
+    needs: [['Leve', 'Equipamento de mergulho. Onze delas ficam em buracos fundos demais para nadar sem ar.']],
+    steps: ['Vá de barco até o ponto e ancore.', 'Mergulhe com o cilindro e procure o objeto. O Foco ajuda na água escura.', 'Chegue perto até o aviso de descoberta.', 'Aproveite para pegar dobrões e baús.'],
+    tips: ['Leve um arpão: há tubarões perto dos naufrágios.', 'As onze dos buracos negros fecham também o desafio Black Hole Wrecks.'], spots: [{ title: 'Todas as descobertas', cats: ['underwater'] }], sources: ['map', 'power'],
+  },
+  kenton: {
+    intro: 'Conjuntos de tesouros que o Kenton compra. Complete cinco dos sete.',
+    needs: [['Libera', 'Capítulo 1, depois de Island Dreams.'], ['Leve', 'Equipamento de mergulho e o detector de metais.']],
+    steps: ['Fale com o Kenton na Island Dreams Boat Charters, em Key Lento.', 'Visite cada naufrágio marcado e passe o detector no fundo.', 'Desenterre as peças. Cada conjunto pede todas as dele.', 'Volte ao Kenton para entregar.'],
+    tips: ['Os sete conjuntos somam 51 peças. Com mais 34 dobrões soltos, você fecha o desafio Underwater Treasures.'],
+    spots: [{ title: 'Kenton', ids: ['fence-014'] }, { title: 'Tesouros', cats: ['treasure'] }, { title: 'Dobrões', cats: ['doubloon'] }], sources: ['keen', 'power', 'map'],
+  },
+  meditation: {
+    intro: 'Medite em 15 dos 18 pontos. São 10 lugares no mapa; alguns valem para cada personagem.',
+    steps: ['Vá ao lugar e procure o ponto de sentar.', 'Acompanhe a respiração com os gatilhos até o fim.', 'Troque de personagem e repita onde o jogo deixar.'],
+    tips: ['Meditar também recupera o Foco.', 'O ponto da varanda, com a Lucia no Capítulo 1, some depois.'], spots: [{ title: 'Pontos de meditação', cats: ['meditation'] }], photo: 'meditation-001', sources: ['map', 'keen'],
+  },
+  playlists: {
+    intro: 'Duas playlists em pedaços espalhados: The Sniper of La Perle, com quatro partes, e The Vault Radio, com três.',
+    steps: ['Vá a cada ponto e pegue a gravação.', 'Junte todas as partes da mesma playlist.', 'Ouça no celular ou no rádio do carro.'],
+    spots: [{ title: 'As sete partes', cats: ['playlist'] }], sources: ['map', 'wiki'],
+  },
+  styles: {
+    intro: 'Cortes de cabelo, barbas, tatuagens e roupas que os dois descobrem. O jogo pede 70 de 79.',
+    steps: ['Leia as revistas de estilo e de tatuagem: elas liberam os modelos.', 'Pegue as roupas soltas pelo mapa.', 'Passe em barbearias, salões e estúdios em cidades diferentes.', 'Faça com os dois: há estilos só do Jason e só da Lucia.'],
+    spots: [{ title: 'Revistas de estilo e tatuagem', cats: ['magazine'], types: ['Revista de tatuagens', 'Estilo de revista da Lucia', 'Estilo de revista do Jason'] }, { title: 'Roupas para pegar', cats: ['clothing'] }], sources: ['map', 'wiki'],
+  },
+  stunts: {
+    intro: 'Saltos com rampa, voos sob pontes, passagens de lado entre prédios e saltos BASE. São 397; o jogo pede 300.',
+    steps: ['Comece pelas 202 pontes, com um avião pequeno: dá para fazer várias por voo.', 'Passe para as 40 passagens de faca (knife flight): vire o avião de lado entre os prédios.', 'Faça os 130 saltos com uma moto rápida. Caia sobre as rodas.', 'Termine com os 25 saltos BASE, com paraquedas.'],
+    tips: ['Salve antes de uma sequência aérea.', 'Um avião acrobático de duas asas vira mais fácil que um jato.'],
+    spots: [{ title: 'Pontes', cats: ['bridge'] }, { title: 'Passagens de faca', cats: ['knife'] }, { title: 'Saltos com rampa', cats: ['stunt'] }, { title: 'Saltos BASE', cats: ['basejump'], types: ['Salto BASE'] }], sources: ['map', 'wiki'],
+  },
+  hoops: {
+    intro: 'Acerte uma cesta em 90 dos 100 aros de Leonida.',
+    steps: ['Pegue a bola perto do aro.', 'Fique na linha de lance livre e mire no meio da tabela.', 'Solte quando o círculo de fora estiver no meio da faixa rosa.'],
+    tips: ['As quadras sob a rodovia entre Salton e Tequesta têm quatro aros juntos.', 'As cem cestas fecham o desafio Basketball Pro.'], spots: [{ title: 'Todos os aros', cats: ['hoop'] }], sources: ['power', 'map'],
+  },
+  challenges: {
+    intro: 'São 80 desafios em oito áreas. O jogo pede 70, então dá para pular os dez mais chatos.',
+    needs: [['Onde ver', 'Menu Progresso, em Desafios. Todos estão abertos desde o começo.']],
+    steps: ['Jogue normalmente: boa parte sai sozinha com as outras metas.', 'Veja o que falta e escolha os fáceis.', 'Nos que pedem “num dia”, durma até a meia-noite antes de começar para ter 24 horas de jogo.'],
+    lists: [
+      { title: 'Combate', items: [['Speed Kills', 'Mate 3 inimigos em 30 segundos.'], ['Melee Combat', 'Derrube 5 seguidos com arma branca, sem morrer.'], ['Explosive Combat', 'Atinja 3 com uma explosão só.'], ['Headshots', '4 tiros na cabeça num só uso do Foco.'], ['Drive-Bys', 'Mate 5 em 1 minuto sem sair do carro.'], ['Stealth Sniping', 'Mate 7 sem ser notado, com rifle de luneta.'], ['Incendiary', 'Atinja 5 com fogo em 15 segundos. Há molotovs no Manatee Motel, em Grassrivers.'], ['Revolver Headshots', '6 tiros na cabeça sem recarregar nem trocar de arma. Pode ser em lugares diferentes.'], ['Long-Range Sniping', 'Mate 3 em 10 segundos, a 91 metros ou mais.'], ['High Explosive', 'Atinja 8 com explosivos em 20 segundos, sem levar dano.']] },
+      { title: 'Crime', items: [['Mugging', 'Assalte 5 pedestres.'], ['Stick Ups', '3 lojas num dia.'], ['Carjacking', "Tome 3 carros com motorista e leve a um Pay 'n' Spray, num dia."], ['Mugging Spree', '$500 de pedestres num dia. Clientes de banco e joalheria contam.'], ['Cop Car Theft', '5 minutos procurado numa viatura.'], ['Cop Weapon Theft', 'Pegue a arma do porta-malas de 5 viaturas.'], ['Stick Up Spree', '2 lojas em cada um dos 5 condados, em 20 minutos.'], ['Cop Tow', 'Reboque uma viatura ocupada por 1,6 km.'], ['Carjacking Spree', 'Carros de 10 marcas em até 30 minutos. Pegue cada um a mais de 100 m da oficina.'], ['Carjacking Pro', '$100 mil em carros vendidos num dia. A lista do Randy resolve.']] },
+      { title: 'Exploração', items: [['WAiNK Locations', 'Escaneie 4 lugares.'], ['Skyscrapers', 'Suba aos 5 prédios mais altos de Vice-Dale. Com helicóptero é simples.'], ['Collectible Cards', '3 cartas em cada condado.'], ['Encyclopedia', '100 animais, veículos e armas.'], ['Underwater Discoveries', '25 descobertas submarinas.'], ['Rail Tour', '1,6 km de trem em cada condado num dia, sem pular a viagem.'], ['Underwater Treasures', '85 tesouros submarinos.'], ['Black Hole Wrecks', 'Os 11 naufrágios dos buracos fundos.'], ['Road Trip', 'Todas as cidades num dia, saindo do carro só para abastecer.'], ['Helipad Flyovers', 'Voe a menos de 30 m sobre os 41 helipontos em 10 minutos.']] },
+      { title: 'Físico', items: [['Gym Member', 'Entre para uma academia.'], ['Foot Travel', '8 km a pé num dia.'], ['Pro Cyclist', '24 km de bicicleta num dia.'], ['Pro Swimmer', '4,9 km nadando num dia.'], ['Balanced Workout', 'Todos os aparelhos num dia. Faça com a Lucia, no Capítulo 5 ou depois.'], ['Strength Regime', 'Força no nível 4 com os dois por 5 dias.'], ['Cardio Regime', 'Cárdio no nível 4 com os dois por 5 dias.'], ['Waning Sands Run', 'Do píer Tip a Waning Sands, a pé, em 13 minutos e sem dano.'], ['Tequesta Swim', 'De Tequesta a Starfish Island, nadando, em 15 minutos.'], ['Southwind Cycle', "Da Williams Guest House, em Grayson, ao Chicky's Tiki Bar, em 22 minutos, sem cair."]] },
+      { title: 'Compras', items: [['Vehicle Modder', '5 modificações num veículo.'], ['Grocery Shopper', '$250 em mercados num dia. Compre 13 caixas de Pindayho e largue no chão.'], ['Well Armed', '3 armas curtas e 3 longas na Ammu-Nation.'], ['Well Groomed', '$1.000 em barbearias e salões.'], ['Stylishly Armed', 'Visual novo em 5 armas curtas e 5 longas.'], ['Nº 6', 'As fontes que lemos não trazem este item.'], ['Custom Ride', '$20 mil numa visita à oficina. O Pro Build completo de um carro caro já passa.'], ['Heavily Armed', '$50 mil na Ammu-Nation.'], ['Serious Modder', '$125 mil em oficinas.'], ['Nest Egg', '$1,5 milhão na conta BuckMe. Pede a conta Premium, do Capítulo 4.']] },
+      { title: 'Esportes', items: [['Basketball Rookie', '3 aros diferentes num dia.'], ['Golf Rookie', '18 buracos em até 30 minutos, 3 abaixo do par.'], ['Basketball Streak', '10 cestas seguidas em 2 minutos.'], ['Pool Streak', 'Vença sinuca em 3 lugares num dia, sem perder.'], ['Basketball Tour', 'Uma cesta em cada condado.'], ['Golf Pro', 'Os dois campos num dia, no par ou menos.'], ['Triple Bank', '3 tabelas com a branca antes de encaçapar.'], ['Basketball Pro', 'Os 100 aros.'], ['8-Ball Break', 'Vença com a bola 8 na saída. Largue o taco para refazer a mesa.'], ['Double Hole In One', 'Dois buracos seguidos numa tacada.']] },
+      { title: 'Sobrevivência', items: [['Alligator Kills', '3 jacarés selvagens.'], ['Big Fish', 'Um peixe de 9 kg ou mais.'], ['Marksman', 'Medalha nos dois estandes num dia.'], ['Catch of the Day', '3 peixes com cada isca num dia.'], ['Zoologist', 'Estude 20 espécies.'], ['Angler', '4 espécies de peixe em 6 minutos.'], ['Pro Marksman', 'Ouro em 3 provas Master seguidas.'], ['Hunting Spree', 'Javali, cascavel e pantera em 15 minutos, sem dano. Norte de Kelly County.'], ['Pro Angler', 'Todas as espécies de peixe.'], ['Legendary Hunter', 'Os 8 animais únicos.']] },
+      { title: 'Veículos', items: [['Vehicle Discovery', 'Descubra 6 veículos.'], ['Wheelie', 'Empine por 400 m. Use moto de trilha.'], ['Winning Streak', 'Vença com um muscle, um esportivo e um superesportivo.'], ['Throttled', 'Mais de 161 km/h por 3,2 km.'], ['Drawbridge Jump', '3 saltos de 31 m numa ponte levadiça. Pode ser a mesma.'], ['Top Speed', '282 km/h.'], ['Train Landing', 'Pouse um avião num trem em movimento.'], ['Oceanarium Jump', 'Salte de 800 m e caia no tanque do Oceanarium.'], ['Rally Winner', 'Vença nas 3 pistas num dia, sem reiniciar.'], ['Train Jump', 'Salte 23 m de moto e caia num trem, 2 vezes em 20 minutos.']] },
+    ],
+    sources: ['power', 'things'],
+  },
+  races: {
+    intro: 'Vença 30 das 40 corridas: rua, terra, circuito e água.',
+    needs: [['Libera', "As de rua, no Capítulo 3, com o Yago. As de terra, no Capítulo 2, com o Billy."]],
+    steps: ['Vá ao ponto e escolha a corrida.', 'Confira a classe pedida e leve um carro seu, ou alugue no local.', 'Chegue em primeiro. Pode repetir quantas vezes quiser.'],
+    tips: ['Melhore motor e pneus antes: faz mais diferença que o carro.', 'Prenda-se à traseira do líder na reta para ganhar velocidade.'], spots: [{ title: 'Todas as corridas', cats: ['race'] }], sources: ['map', 'wiki', 'power'],
+  },
+  'race-challenges': {
+    intro: 'Provas com alvo de tempo ou de pontos dentro das corridas. Pegue 10 ouros dos 13.',
+    steps: ['Vença a corrida normal para abrir o desafio.', 'Leia o alvo do ouro antes da largada.', 'Decore o traçado numa volta sem pressa e só depois ataque.'],
+    spots: [{ title: 'Onde ficam', cats: ['race'] }], sources: ['wiki', 'map'],
+  },
+  drones: {
+    intro: 'Provas Top Fun de drone: 14 percursos com três variações cada, 42 no total.',
+    steps: ['Interaja com a base do drone.', 'Passe por dentro de todos os aros na ordem.', 'Solte o acelerador nas curvas: o drone escorrega.'],
+    tips: ['Três provas ficam no mesmo lugar: faça as três antes de sair.'], spots: [{ title: 'Todas as provas', cats: ['drone'] }], sources: ['map', 'wiki'],
+  },
+  range: {
+    intro: 'Ouro nas 42 provas dos dois estandes de tiro.',
+    needs: [['Onde', "Griffin's e Rodger's."], ['Custo', 'Passe de $5 no balcão.']],
+    steps: ['Fale com o balcão e escolha a prova.', 'Comece pelas de pistola, que ensinam o ritmo.', 'Use o Foco nos alvos longe e recarregue entre as ondas.'],
+    tips: ['Ouro em três provas Master seguidas fecha Pro Marksman.'], warn: 'As fontes discordam da divisão das 42 provas entre os dois estandes.', spots: [{ title: 'Provas dos estandes', cats: ['range'] }], sources: ['map', 'power'],
+  },
+  arcade: {
+    intro: 'Jogue os quatro fliperamas diferentes. Basta uma partida em cada.',
+    steps: ['Vá a um bar ou fliperama com a máquina.', 'Pague e jogue uma partida até o fim.', 'Repita com os outros três títulos.'],
+    spots: [{ title: 'Máquinas', cats: ['arcade'], types: ['Fliperama'] }], sources: ['map', 'wiki'],
+  },
+  pool: {
+    intro: 'Vença cinco dos sete adversários de sinuca.',
+    steps: ['Vá a um bar com mesa e procure o adversário.', 'Aposte e jogue. A bola 8 fica por último.', 'Perdeu? Recomece: ele aceita de novo.'],
+    tips: ['Para o 8-Ball Break, ponha a branca encostada na lateral e mire numa das bolas atrás da ponta, com força total.'], spots: [{ title: 'Mesas de sinuca', cats: ['arcade'], types: ['Sinuca'] }], sources: ['map', 'power'],
+  },
+  golf: {
+    intro: 'Termine dois campos de minigolfe: King Gator e Frontier Adventure Golf.',
+    steps: ['Jogue uma volta sem pressa para decorar os obstáculos.', 'Na segunda, tente ficar abaixo do par: fecha os desafios de golfe junto.'],
+    spots: [{ title: 'Campos', cats: ['arcade'], types: ['Minigolfe'] }], sources: ['map', 'power'],
+  },
+  hunting: {
+    intro: 'Quinze conjuntos de caça para o Bret Vogel, com animais, peles e peças específicas.',
+    needs: [['Personagem', 'Só o Jason.'], ['Libera', 'Capítulo 2, depois de Coffee Break.']],
+    steps: ['Fale com o Bret na Killtelligence Provisions, em Lummox County.', 'Veja o que o conjunto pede e vá à área do animal.', 'Use a arma certa e acerte cabeça ou pulmão: tiro ruim estraga a peça.', 'Recolha e mande ao Bret.', 'Nos últimos, ele pede os animais únicos por mensagem.'],
+    tips: ['Ande agachado e contra o vento.', 'O rifle Killtelligence SM-69 vem na primeira missão.'],
+    spots: [{ title: 'Painéis e animais do Bret', cats: ['bret'] }, { title: 'Bret', ids: ['fence-010'] }, { title: 'Áreas de caça', cats: ['hunting'] }], sources: ['map', 'keen', 'power'],
+  },
+  vehicles: {
+    image: 'Vitello-GTAVI-FrontQuarter.png',
+    intro: 'Dirija ou examine 200 dos 277 veículos.',
+    steps: ['Entre em todo veículo diferente que aparecer: um segundo dentro já conta.', 'Examine os que não dá para dirigir com o binóculo ou o WAiNK.', 'Passe em aeroportos, marinas, bases e pátios para as classes raras.', 'Veja abaixo quais existem, por classe.'],
+    tips: ['Os “veículos de destaque” são versões especiais em lugares fixos. Boa forma de achar um modelo raro.'], spots: [{ title: 'Veículos de destaque', text: 'Modelos em lugares fixos.', cats: ['vehicle'] }], sources: ['wiki', 'map'],
+  },
+  weapons: {
+    intro: 'Tenha 50 das 66 armas padrão. As variantes únicas não contam nesta meta.',
+    steps: ['Compre as básicas na Ammu-Nation. Cada loja tem estoque próprio.', 'Volte depois de cada capítulo: o estoque cresce.', 'Pegue as pesadas nas operações de gangue e nos porta-malas da polícia.', 'Pegue também as brancas: contam igual.'],
+    tips: ['A aba Armas e carros mostra onde cada uma é vendida e por quanto.'], spots: [{ title: 'Armas para pegar', cats: ['weapon'], types: ['Arma para pegar'] }], sources: ['things', 'wiki', 'map'],
+  },
+  animals: {
+    intro: 'Estude 100 das 255 espécies: caça, peixes, aves, répteis, cães e gatos.',
+    steps: ['Aponte o binóculo e segure o foco no animal até o nome aparecer.', 'Animais caçados ou pescados também contam.', 'Comece pelas raças de cães e gatos em Vice City e pelas aves da praia.', 'Vá aos pântanos ao amanhecer para répteis e anfíbios.'],
+    tips: ['O Oceanarium e as fazendas têm várias espécies juntas.'], spots: [{ title: 'Onde achar', cats: ['hunting'] }, { title: 'Pesca', cats: ['fishing'] }], sources: ['wiki', 'map'],
+  },
+};

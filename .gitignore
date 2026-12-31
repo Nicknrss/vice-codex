@@ -12,3 +12,16 @@ SARC*
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/*.local.json
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+
+src-tauri/consoles/ViceCodexConsoles*
+tools/map.webp
+.impeccable/
+
+# vídeos de referência, de outras pessoas
+*.mp4
+
+# trabalhos guardados para depois
+rascunhos/

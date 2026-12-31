@@ -1,0 +1,21 @@
+name: "Problema no app / App problem"
+description: "O VIce Codex fechou, travou ou mostrou algo errado."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "O jeito mais fácil é pelo app ou pelo site, em **Comunidade**: ele preenche quase tudo. Any language is fine. **Nunca anexe o seu save: ele é pessoal.**"
+  - type: input
+    id: name
+    attributes: { label: "Nome / Name", description: "Em poucas palavras, o que é." }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "Detalhes / Details", description: "O que aconteceu, o que você fazia antes e o seu sistema (Windows, Linux ou Mac)." }
+    validations: { required: true }
+  - type: textarea
+    id: images
+    attributes: { label: "Fotos ou vídeo / Pictures or video", description: "Cole (Ctrl+V) ou arraste aqui: onde fica no mapa do jogo e como é de perto." }
+  - type: textarea
+    id: data
+    attributes: { label: "Dados do app / Details from the app", description: "Preenchido pelo app. Deixe como está.", render: text }
