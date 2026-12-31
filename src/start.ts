@@ -4,17 +4,15 @@ import { inApp, onSite } from './api';
 import { catchHandoff, SITE } from './handoff';
 import { lang } from './i18n';
 
-const LAST = 'vice-codex-last';
 export async function start() {
   if (inApp) {
     // sinal de vida: se ele para, o app recarrega ou se reabre sozinho (src-tauri/src/guard.rs)
-    const beat = () => invoke<boolean>('alive');
+    const beat = () => invoke<string | null>('alive', { page: location.hash });
     Object.assign(window, { __beat: () => void beat() });
     // reaberto depois de uma falha: volta para onde estava
-    if (await beat().catch(() => false) && !location.hash) location.hash = localStorage.getItem(LAST) ?? '';
-    const keep = () => localStorage.setItem(LAST, location.hash);
-    addEventListener('hashchange', keep);
-    keep();
+    const before = await beat().catch(() => null);
+    if (before && !location.hash) location.hash = before;
+    addEventListener('hashchange', () => void beat());
   }
   if (onSite) {
     // o que aparece na busca do Google, no idioma da página
