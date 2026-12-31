@@ -7,7 +7,7 @@ use sha2::{Digest, Sha256};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::LazyLock;
+use std::sync::{Condvar, LazyLock, Mutex};
 use std::time::Duration;
 
 const IMAGES: [&str; 4] = ["https://gta6.fbritoferreira.com/screenshots/", "https://gta.wiki/images/", "https://avatars.githubusercontent.com/", "https://upload.wikimedia.org/wikipedia/"];
@@ -20,6 +20,11 @@ const MAX_SETUP: u64 = 200 << 20;
 
 static AGENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
     ureq::Agent::config_builder().https_only(true).timeout_connect(Some(Duration::from_secs(15))).timeout_global(Some(Duration::from_secs(300))).user_agent("VIceCodex").build().new_agent()
+});
+
+/// Uma imagem que não chega em 40 segundos devolve a vez às outras.
+static IMAGE_AGENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
+    ureq::Agent::config_builder().https_only(true).timeout_connect(Some(Duration::from_secs(10))).timeout_global(Some(Duration::from_secs(40))).user_agent("VIceCodex").build().new_agent()
 });
 
 fn get(url: &str, limit: u64) -> Result<Vec<u8>, ureq::Error> {
@@ -39,6 +44,37 @@ fn mime(b: &[u8]) -> Option<&'static str> {
     }
 }
 
+/// Quantas imagens são baixadas ao mesmo tempo. A gta.wiki recusa quem pede muitas de uma vez.
+const AT_ONCE: usize = 4;
+static BUSY: (Mutex<usize>, Condvar) = (Mutex::new(0), Condvar::new());
+struct Turn;
+impl Turn {
+    fn take() -> Self {
+        let mut n = BUSY.1.wait_while(BUSY.0.lock().unwrap(), |n| *n >= AT_ONCE).unwrap();
+        *n += 1;
+        Self
+    }
+}
+impl Drop for Turn {
+    fn drop(&mut self) {
+        *BUSY.0.lock().unwrap() -= 1;
+        BUSY.1.notify_one();
+    }
+}
+
+/// Baixa uma imagem; se a wiki pedir calma, espera e tenta de novo.
+fn patient(url: &str) -> Result<Vec<u8>, ureq::Error> {
+    let mut wait = 2;
+    loop {
+        let r = IMAGE_AGENT.get(url).call().and_then(|mut r| r.body_mut().with_config().limit(MAX_IMAGE).read_to_vec());
+        match r {
+            Err(ureq::Error::StatusCode(429 | 500..=599)) if wait <= 16 => std::thread::sleep(Duration::from_secs(wait)),
+            r => return r,
+        }
+        wait *= 2;
+    }
+}
+
 /// A imagem do endereço, do cache ou da internet. Só é guardado o que é mesmo uma imagem.
 pub fn image(url: &str, cache: &Path) -> Option<(Vec<u8>, &'static str)> {
     if !IMAGES.iter().any(|p| url.starts_with(p)) || url.contains("..") {
@@ -50,10 +86,15 @@ pub fn image(url: &str, cache: &Path) -> Option<(Vec<u8>, &'static str)> {
             return Some((b, m));
         }
     }
-    let b = match get(url, MAX_IMAGE) {
+    let _turn = Turn::take();
+    // enquanto esperava a vez, outro pedido pode ter baixado a mesma
+    if let Some((b, m)) = std::fs::read(&file).ok().and_then(|b| mime(&b).map(|m| (b, m))) {
+        return Some((b, m));
+    }
+    let b = match patient(url) {
         Ok(b) => b,
         // a wiki não faz miniatura maior que o original: aí vale o original
-        Err(ureq::Error::StatusCode(_)) if url.contains("/images/thumb/") => get(&url.rsplit_once('/')?.0.replace("/images/thumb/", "/images/"), MAX_IMAGE).ok()?,
+        Err(ureq::Error::StatusCode(_)) if url.contains("/images/thumb/") => patient(&url.rsplit_once('/')?.0.replace("/images/thumb/", "/images/")).ok()?,
         Err(_) => return None,
     };
     let m = mime(&b)?;

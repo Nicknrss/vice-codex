@@ -1,5 +1,6 @@
 /** Montador de armas: junta a foto da arma com a foto de cada peça, no lugar certo.
  *  As fotos são da gta.wiki e vêm de lá; public/data/guns só tem números (onde cada peça encaixa) e nomes de arquivo. */
+import { lang } from './i18n';
 import { useEffect, useState } from 'react';
 import { image, wikiAt } from './api';
 import { fillPaint, type Paint } from './paint';
@@ -30,7 +31,7 @@ const WORDS: [RegExp, string][] = [
 /** 'Barrel-105inShort' vira '10,5″ curto'. */
 export function labelOf(key: string): string {
   let s = key.slice(key.indexOf('-') + 1);
-  s = s.replace(/^(\d+)in/, (_, n: string) => `${n === '105' || n === '125' || n === '145' || n === '165' || n === '225' || (n.length === 2 && n[1] === '5' && n !== '15') ? `${n.slice(0, -1)},5` : n}″ `);
+  s = s.replace(/^(\d+)in/, (_, n: string) => `${n === '105' || n === '125' || n === '145' || n === '165' || n === '225' || (n.length === 2 && n[1] === '5' && n !== '15') ? `${n.slice(0, -1)}${lang === 'pt-BR' ? ',' : '.'}5` : n}″ `);
   for (const [a, b] of WORDS) s = s.replace(a, b);
   s = s.replace(/(DeeverTech|StiffTip|AlphaDefense|VomFeuer)/, m => m.replace(/([a-z])([A-Z])/, '$1 $2')).replace(/\s+/g, ' ').trim();
   return s[0].toUpperCase() + s.slice(1);

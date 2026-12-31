@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { inApp } from './api';
 import { openNews } from './News';
-import type { Look } from './pages/Settings';
+import { LookMenu, type Look } from './Look';
 import { areaOf, Icon, Logo, type PageId } from './ui';
 
 /** Onze abas, cada uma com o seu ícone. As páginas parecidas dividem a mesma, e trocam no alto da página (AREAS). */
@@ -71,7 +71,6 @@ export function Top({ mini, onMini, page, go, percent, look, setLook, fresh }: {
     ro.observe(el.parentElement!);
     return () => ro.disconnect();
   }, [page, percent, mini]);
-  const dark = look.theme === 'dark';
   return (
     <header className="top">
       {mini ? (
@@ -96,7 +95,7 @@ export function Top({ mini, onMini, page, go, percent, look, setLook, fresh }: {
         <button className={`save-tag${percent ? '' : ' off'}`} title={percent ? 'Acompanhando seu save' : 'Ligar seu save'} onClick={() => go('save')}>{percent ?? 'Ligar save'}</button>
         {inApp && <button className="icon-btn" aria-label="Modo overlay" title="Modo overlay: janela pequena por cima do jogo" onClick={onMini}><Icon id="overlay" /></button>}
         <button className={`icon-btn bell${fresh ? ' fresh' : ''}`} aria-label={fresh ? 'Novidades, ainda não vistas' : 'Novidades'} title="O que há de novo" onClick={openNews}><Icon id="bell" /></button>
-        <button className="icon-btn" aria-label="Trocar entre claro e escuro" title="Trocar entre claro e escuro" onClick={() => setLook({ ...look, theme: dark ? 'light' : 'dark' })}><Icon id={dark ? 'sun' : 'moon'} /></button>
+        <LookMenu look={look} setLook={setLook} />
       </div>}
     </header>
   );

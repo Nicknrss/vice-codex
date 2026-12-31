@@ -2,10 +2,12 @@
 import { Fragment, useState } from 'react';
 import type { Update } from './api';
 import list from './content/news.json';
+import { translated } from './i18n';
+import { notesIn } from './api';
 import { UpdateButton } from './pages/Settings';
 import { Icon, Sheet, versionName, type PageId } from './ui';
 
-export const NEWS = list;
+export const NEWS = translated(list);
 const SEEN = 'vice-codex-news';
 export const newsSeen = () => localStorage.getItem(SEEN) === NEWS[0].version;
 export const markNews = () => localStorage.setItem(SEEN, NEWS[0].version);
@@ -38,7 +40,7 @@ export function Notes({ text }: { text: string }) {
 export const Coming = ({ update, close }: { update: Update; close(): void }) => (
   <Sheet label={`Versão ${update.version}`} onClose={close}>
     <div className="sheet-body news"><div className="news-head"><p className="num">Versão {versionName(update.version)}</p><h2>O que vem na atualização</h2></div>
-      {update.notes.trim() ? <Notes text={update.notes} /> : <p className="soft">Esta versão saiu sem descrição.</p>}
+      {update.notes.trim() ? <Notes text={notesIn(update.notes)} /> : <p className="soft">Esta versão saiu sem descrição.</p>}
       <div className="row"><UpdateButton auto={update.auto} /><button className="btn" onClick={close}>Agora não</button></div></div>
   </Sheet>
 );

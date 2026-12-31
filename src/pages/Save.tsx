@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { consoleCancel, consoleForget, consolePick, consoleStart, onConsole, onPhone, onSite, openLink, pickFolder, pickSave, searchSaves, setSettings, type ConsoleStep, type Settings as Config, type Source, type State } from '../api';
+import { getState, inApp, consoleCancel, consoleForget, consolePick, consoleStart, onConsole, onPhone, onSite, openLink, pickFolder, pickSave, searchSaves, setSettings, type ConsoleStep, type Settings as Config, type Source, type State } from '../api';
 import { REPO, report } from '../report';
+import { keepPack, keepRead, packOf, toFile, toSite, useFiles } from '../handoff';
+import { say } from '../i18n';
 import { Bar, Icon, PageHead, pct, relative, Section, useCodex } from '../ui';
 
 export const STATION = 'https://github.com/Nicknrss/VIceStation';
 const NAMES: Record<Source, string> = { pc: 'PC', xbox: 'Xbox', ps5: 'PlayStation 5', file: 'Arquivo', manual: 'À mão' };
 
 /** Trocado pelo App: atualiza o estado em toda a tela. */
-export const bus = { set: (_: State) => {}, fail: (_: unknown) => {} };
+export const bus = { set: (_: State) => {}, fail: (_: unknown) => {}, docs: () => ({}) as Record<string, Record<string, unknown>> };
 const apply = (s: Config) => setSettings(s).then(bus.set, bus.fail);
 
 /** Onde a pessoa joga: usado na Início, sem save, e nas Configurações. */
@@ -15,21 +17,67 @@ export function Connect() {
   const { state } = useCodex();
   const [trip, setTrip] = useState<'xbox' | 'ps5' | null>(null);
   if (!state) return null;
-  if (onPhone) return <p className="note">O save e os ajustes ficam no PC. O que você marcar aqui aparece lá também.</p>;
-  if (onSite) return <p className="note">Aqui você marca tudo à mão, e fica guardado neste aparelho. Para ler o save do PC, do Xbox ou do PS5, <button className="link" onClick={() => openLink(`${REPO}/releases/latest`)}>baixe o app para Windows</button>. Ele também abre no celular, com um QR code.</p>;
+  if (onPhone) return <><p className="note">O save e os ajustes ficam no PC. O que você marcar aqui aparece lá também.</p><Carry /></>;
+  if (onSite) return <SiteSave />;
   const s = state.settings;
   const folder = async () => { const dir = await pickFolder(); if (dir) void apply({ ...s, source: 'pc', portDir: dir }); };
   const file = async () => { const f = await pickSave(); if (f) void apply({ ...s, source: 'file', file: f }); };
   return (
     <>
       <div className="ways">
-        <div className={s.source === 'pc' ? 'now' : ''}><h3>PC</h3><p>Com o VIceStation, liga sozinho. Sem ele, o Codex procura a pasta do port nos discos.</p><div className="row"><button className="btn main" onClick={() => (state.station ? void apply({ ...s, source: 'pc', portDir: null }) : openLink(STATION))}>{state.station ? 'Usar o VIceStation' : 'Instalar o VIceStation'}</button><button className="btn" onClick={folder}>Escolher pasta</button></div></div>
-        <div className={s.source === 'xbox' ? 'now' : ''}><h3>Xbox</h3><p>Entre na sua conta na página da Microsoft e o save vem da nuvem.</p><button className="btn" onClick={() => setTrip('xbox')}>Ligar o Xbox</button></div>
-        <div className={s.source === 'ps5' ? 'now' : ''}><h3>PlayStation 5</h3><p>Pela rede de casa, com a Transferência de Dados do próprio console.</p><button className="btn" onClick={() => setTrip('ps5')}>Ligar o PS5</button></div>
+        <div><h3>PC{s.source === 'pc' && <small>em uso</small>}</h3><p>Com o VIceStation, liga sozinho. Sem ele, o Codex procura a pasta do port nos discos.</p><div className="row"><button className="btn main" onClick={() => (state.station ? void apply({ ...s, source: 'pc', portDir: null }) : openLink(STATION))}>{state.station ? 'Usar o VIceStation' : 'Instalar o VIceStation'}</button><button className="btn" onClick={folder}>Escolher pasta</button></div></div>
+        <div><h3>Xbox{s.source === 'xbox' && <small>em uso</small>}</h3><p>Entre na sua conta na página da Microsoft e o save vem da nuvem.</p><button className="btn" onClick={() => setTrip('xbox')}>Ligar o Xbox</button></div>
+        <div><h3>PlayStation 5{s.source === 'ps5' && <small>em uso</small>}</h3><p>Pela rede de casa, com a Transferência de Dados do próprio console.</p><button className="btn" onClick={() => setTrip('ps5')}>Ligar o PS5</button></div>
         <div><h3>Sem save</h3><p>Digite suas contagens em cada meta, ou abra um arquivo de save.</p><div className="row"><button className="btn" onClick={() => void apply({ ...s, source: 'manual' })}>Marcar à mão</button><button className="btn" onClick={file}>Abrir arquivo</button></div></div>
       </div>
       {trip && <Trip key={trip} which={trip} close={() => setTrip(null)} />}
     </>
+  );
+}
+
+/** No site: a pessoa escolhe o arquivo ou a pasta, e o navegador lê. */
+function SiteSave() {
+  const { state } = useCodex();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const pick = (folder: boolean) => {
+    const i = document.createElement('input');
+    i.type = 'file';
+    if (folder) i.webkitdirectory = true;
+    i.onchange = () => {
+      const files = [...(i.files ?? [])];
+      if (!files.length) return;
+      setBusy(true); setError('');
+      void useFiles(files).then(p => { keepPack(p); return getState().then(bus.set); }).catch(e => setError(say(e))).finally(() => setBusy(false));
+    };
+    i.click();
+  };
+  const small = matchMedia('(pointer: coarse)').matches;
+  return (
+    <>
+      <div className="ways three">
+        <div><h3>No PC</h3><p>Escolha a pasta <b>saves</b> do port, dentro de <b>data</b>. O Codex acha o save mais novo. O arquivo é lido aqui mesmo: não sai do seu aparelho.</p><div className="row">{!small && <button className="btn main" disabled={busy} onClick={() => pick(true)}>{busy ? 'Lendo…' : 'Escolher a pasta'}</button>}<button className="btn" disabled={busy} onClick={() => pick(false)}>Escolher um arquivo</button></div></div>
+        <div><h3>No Xbox ou no PS5</h3><p>O app para PC busca o save no console. Depois, nele, use “Levar para o site” e abra aqui com tudo marcado.</p><button className="btn" onClick={() => openLink(`${REPO}/releases/latest`)}>Baixar o app</button></div>
+        <div><h3>Sem save</h3><p>Marque missões, segredos e conquistas à mão. Fica guardado neste navegador.</p>{state?.current && <button className="btn" onClick={() => { keepRead(null); void getState().then(bus.set); }}>Esquecer o save</button>}</div>
+      </div>
+      {error && <p className="err" role="alert">{error}</p>}
+    </>
+  );
+}
+
+/** Leva o progresso do app (ou deste navegador) para o site em outro aparelho. */
+function Carry() {
+  const { state } = useCodex();
+  const [error, setError] = useState('');
+  if (!state) return null;
+  const pack = () => packOf(state, bus.docs());
+  return (
+    <div className="carry">
+      <p>{onSite ? 'Guarde seu progresso em um arquivo e abra em outro navegador com “Escolher um arquivo”.' : onPhone ? 'Leve tudo para o site e veja neste celular com o PC desligado.' : 'O site mostra o seu progresso com o PC desligado. Para ver no celular, abra o Codex nele pelo QR code (em Preferências) e toque em “Levar para o site”.'}</p>
+      <div className="row">{!onSite && <button className="btn main" onClick={() => void toSite(pack(), inApp).catch(e => setError(say(e)))}>Levar para o site</button>}<button className={onSite ? 'btn main' : 'btn'} onClick={() => toFile(pack())}>Guardar em arquivo</button></div>
+      <p className="soft">O progresso vai direto para o navegador. Ninguém recebe nada, nem o site.</p>
+      {error && <p className="err" role="alert">{error}</p>}
+    </div>
   );
 }
 
@@ -49,7 +97,7 @@ export function Save() {
       <PageHead page="save" title="Seu save">O VIce Codex lê o save e marca sozinho missões, metas e conquistas. Ele só lê: nunca grava no save.</PageHead>
       {current ? (
         <section className="live">
-          <div><p className="live-on">Acompanhando sozinho</p><h2>{saveName(current.label).name}</h2><p>{NAMES[s.source]}, salvo {relative(current.savedAt * 1000)}. Salvou no jogo, atualizou aqui.</p>{state.portDir && s.source === 'pc' && <p className="soft path">{state.portDir}</p>}</div>
+          <div><p className="live-on">{onSite ? 'Seu save, neste navegador' : 'Acompanhando sozinho'}</p><h2>{saveName(current.label).name}</h2><p>{onSite ? <>Salvo {relative(current.savedAt * 1000)}. Jogou mais? Abra o save de novo para atualizar.</> : <>{NAMES[s.source]}, salvo {relative(current.savedAt * 1000)}. Salvou no jogo, atualizou aqui.</>}</p>{state.portDir && s.source === 'pc' && <p className="soft path">{state.portDir}</p>}</div>
           <div className="live-n"><b className="num">{pct(overall)}</b><Bar value={(overall ?? 0) / 100} label="Progresso total" /></div>
         </section>
       ) : own && s.source === 'pc' ? (
@@ -64,9 +112,10 @@ export function Save() {
           {slots.length > 6 && <button className="btn more" onClick={() => setAll(!all)}>{all ? 'Mostrar só os recentes' : `Mostrar todos (${slots.length})`}</button>}
         </Section>
       )}
-      <Section title="Onde você joga?"><Connect /></Section>
+      <Section title={onSite ? 'Usar seu save' : onPhone ? 'No celular' : 'Onde você joga?'}><Connect /></Section>
+      {!onPhone && <Section title="Levar para outro aparelho"><Carry /></Section>}
       {own && (s.source === 'xbox' || s.source === 'ps5') && <button className="link more" onClick={() => void consoleForget(s.source as 'xbox').then(bus.set, bus.fail)}>Sair da conta e apagar os saves baixados do {NAMES[s.source]}</button>}
-      {state.unreadable.map(([id, why]) => <p className="err" key={id}>{id.split('~')[0]}: {why}</p>)}
+      {state.unreadable.map(([id, why]) => <p className="err" key={id}>{id.split('~')[0]}: {say(why)}</p>)}
     </div></div>
   );
 }
@@ -104,7 +153,7 @@ function Trip({ which, close }: { which: 'xbox' | 'ps5'; close(): void }) {
         {s.step === 'pick' && <><p>De quem é o save?</p><div className="row">{s.users?.map(u => <button key={u.id} className="btn" onClick={() => void consolePick(u.id)}>{u.name}</button>)}</div></>}
         {(s.step === 'read' || s.step === 'decrypt') && <p className="num">{s.step === 'read' ? 'Baixando os saves' : 'Abrindo os saves'}{s.of ? `: ${s.n} de ${s.of}` : '…'}</p>}
         {s.step === 'done' && <p>Pronto: {s.slots?.length} {s.slots?.length === 1 ? 'save baixado' : 'saves baixados'}{s.name && ` de ${s.name}`}.</p>}
-        {s.step === 'error' && <><p className="err">{ERRORS[s.error ?? ''] ?? s.error}</p><div className="row"><button className="btn main" onClick={() => start()}>Tentar de novo</button><button className="btn" onClick={() => report('app', { onde: `Save do ${NAMES[which]}`, erro: `${s.error} ${s.detail ?? ''}` })}>Relatar</button></div></>}
+        {s.step === 'error' && <><p className="err">{ERRORS[s.error ?? ''] ?? say(s.error)}</p><div className="row"><button className="btn main" onClick={() => start()}>Tentar de novo</button><button className="btn" onClick={() => report('app', { onde: `Save do ${NAMES[which]}`, erro: `${s.error} ${s.detail ?? ''}` })}>Relatar</button></div></>}
         <button className="link" style={{ justifySelf: 'start' }} onClick={close}>{s.step === 'done' ? 'Fechar' : 'Cancelar'}</button>
       </>}
     </div>

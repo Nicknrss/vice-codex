@@ -1,3 +1,4 @@
+import { money } from '../strings';
 import { RealLife } from '../RealLife';
 import { Tell } from '../Tell';
 import { report } from '../report';
@@ -172,8 +173,8 @@ export function ArmPage({ id }: { id: string }) {
         {w.stores.length ? <ul className="lines">{w.stores.map(([s, a]) => <li key={s + a} className="line" style={{ display: 'grid', gridTemplateColumns: '1fr auto', padding: '13px 6px' }}><strong>{s}</strong><em>{a}</em></li>)}</ul> : <p className="soft">Pegue de inimigos, em operações de gangue ou no porta-malas da polícia. As variantes abaixo têm lugar certo.</p>}
       </Section>
       {w.parts.length > 0 && <Section title="Melhores montagens" text="Calculadas com as peças da tabela abaixo.">
-        <div className="arms">{BUILDS.map(([name, weights]) => { const b = build(w, weights); return b.picks.length > 0 && <div className="arm" key={name}><h3>{name}</h3><Stats stats={b.stats} /><ul>{b.picks.map(p => <li key={p[0]}><span className="soft">{GROUP[p[0]]}: </span>{p[1]}</li>)}</ul><b className="num">Total: $ {b.cost.toLocaleString('pt-BR')}</b></div>; })}</div>
-        <table className="tbl num" style={{ marginTop: 34 }}><thead><tr><th>Encaixe</th><th>Peça</th><th>Efeito</th><th className="r">Preço</th></tr></thead><tbody>{w.parts.map((p, i) => <tr key={i}><td>{GROUP[p[0]] ?? p[0]}</td><td>{p[1]}</td><td>{effect(p[3]) || 'Só muda a mira ou o visual'}</td><td className="r">{p[2] ? `$ ${p[2].toLocaleString('pt-BR')}` : 'grátis'}</td></tr>)}</tbody></table>
+        <div className="arms">{BUILDS.map(([name, weights]) => { const b = build(w, weights); return b.picks.length > 0 && <div className="arm" key={name}><h3>{name}</h3><Stats stats={b.stats} /><ul>{b.picks.map(p => <li key={p[0]}><span className="soft">{GROUP[p[0]]}: </span>{p[1]}</li>)}</ul><b className="num">Total: {money(b.cost)}</b></div>; })}</div>
+        <table className="tbl num" style={{ marginTop: 34 }}><thead><tr><th>Encaixe</th><th>Peça</th><th>Efeito</th><th className="r">Preço</th></tr></thead><tbody>{w.parts.map((p, i) => <tr key={i}><td>{GROUP[p[0]] ?? p[0]}</td><td>{p[1]}</td><td>{effect(p[3]) || 'Só muda a mira ou o visual'}</td><td className="r">{p[2] ? money(p[2]) : 'grátis'}</td></tr>)}</tbody></table>
       </Section>}
       {w.variants.length > 0 && <Section title="Variantes únicas" text="Mesma arma, com notas e visual próprios.">
         <table className="tbl num"><thead><tr><th>Nome</th>{LABELS.map(l => <th key={l} className="r">{l}</th>)}<th>Onde</th></tr></thead><tbody>{w.variants.map(v => <tr key={v.name}><td><strong>{v.name}</strong></td>{LABELS.map((l, i) => <td key={l} className="r">{v.stats ? fmt(v.stats[i]) : '—'}</td>)}<td>{v.at ? <button className="link" onClick={() => openMap({ title: v.name, ids: v.at, focus: v.at![0] })}>{v.store ? from(v) : 'Marcar no mapa'}</button> : from(v)}</td></tr>)}</tbody></table>

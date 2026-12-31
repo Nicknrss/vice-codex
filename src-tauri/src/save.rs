@@ -294,6 +294,15 @@ pub fn decode(raw: &[u8]) -> Result<Save> {
     open(lz4_block(&plain[..packed_end - HEADER], decoded_end - HEADER)?, title)
 }
 
+/// Um arquivo que a pessoa abriu no site: o save do jogo ou, do PS5, o conteúdo já aberto.
+#[allow(dead_code)]
+pub fn from_bytes(raw: Vec<u8>) -> Result<Save> {
+    if raw.starts_with(b"JSAV") {
+        return open(raw, (String::new(), 0, 0.0));
+    }
+    decode(&raw)
+}
+
 /// Um arquivo do disco. O save do PS5 chega já aberto (JSAV), com o cabeçalho ao lado, em `.head`.
 pub fn read(file: &Path) -> Result<Save> {
     let meta = std::fs::metadata(file).map_err(|e| e.to_string())?;

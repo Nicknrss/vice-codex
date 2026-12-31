@@ -1,18 +1,19 @@
 import { Notes } from '../News';
+import { Langs, Looks, type Look } from '../Look';
+import { OfflineBox } from '../Offline';
+import { say } from '../i18n';
 import { PROJECTS } from '../Projects';
 import { useEffect, useState } from 'react';
-import { checkUpdate, inApp, installUpdate, openLink, phoneInfo, phoneSet, version, type PhoneInfo, type Update } from '../api';
+import { checkUpdate, inApp, installUpdate, notesIn, onSite, openLink, phoneInfo, phoneSet, version, type PhoneInfo, type Update } from '../api';
 import { REPO } from '../report';
 import { PageHead, useCodex, versionName } from '../ui';
 
-export interface Look { palette: string; theme: 'dark' | 'light' }
-export const PALETTES = [['sunset', 'Pôr do sol', '#ff6b9d'], ['laranja', 'Ocean Drive', '#ff9a56'], ['neon', 'Neon', '#4fd8eb'], ['palmeira', 'Palmeira', '#7ddf9a']] as const;
 /** O guia no celular, pela rede de casa. */
 function PhoneBox() {
   const [info, setInfo] = useState<PhoneInfo | null>(null);
   const [error, setError] = useState('');
   useEffect(() => void phoneInfo().then(setInfo), []);
-  const set = (on: boolean) => void phoneSet(on).then(i => { setInfo(i); setError(''); }, e => setError(String(e)));
+  const set = (on: boolean) => void phoneSet(on).then(i => { setInfo(i); setError(''); }, e => setError(say(e)));
   return (
     <article className="box"><h2>No celular</h2>
       {info ? <>
@@ -35,7 +36,7 @@ export function UpdateButton({ auto }: { auto: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   if (!auto) return <button className="btn main" onClick={() => openLink(`${REPO}/releases/latest`)}>Abrir a página da versão</button>;
-  return <><button className="btn main" disabled={busy} onClick={() => { setBusy(true); void installUpdate().catch(e => { setError(String(e)); setBusy(false); }); }}>{busy ? 'Baixando…' : 'Reiniciar e atualizar'}</button>{error && <span className="err">{error}</span>}</>;
+  return <><button className="btn main" disabled={busy} onClick={() => { setBusy(true); void installUpdate().catch(e => { setError(say(e)); setBusy(false); }); }}>{busy ? 'Baixando…' : 'Reiniciar e atualizar'}</button>{error && <span className="err">{error}</span>}</>;
 }
 
 
@@ -50,13 +51,13 @@ export function Settings({ look, setLook }: { look: Look; setLook(l: Look): void
     <div className="page"><div className="wrap">
       <PageHead page="config" title="Preferências" />
       <div className="settings">
-        <article className="box"><h2>Aparência</h2>
-          <div className="row"><button className="chip" aria-pressed={look.theme === 'dark'} onClick={() => setLook({ ...look, theme: 'dark' })}>Escuro</button><button className="chip" aria-pressed={look.theme === 'light'} onClick={() => setLook({ ...look, theme: 'light' })}>Claro</button></div>
-          <div className="swatches" role="radiogroup" aria-label="Cor de destaque">{PALETTES.map(([id, name, c]) => <button key={id} role="radio" aria-checked={look.palette === id} aria-label={name} title={name} className="swatch" style={{ background: c }} onClick={() => setLook({ ...look, palette: id })} />)}</div></article>
+        <article className="box"><h2>Idioma</h2><Langs /></article>
+        <article className="box"><h2>Aparência</h2><Looks look={look} setLook={setLook} /></article>
+        {onSite && <OfflineBox />}
         {inApp && <PhoneBox />}
-        <article className="box" hidden={!inApp}><h2>Atualização</h2><p>Versão {versionName(v)}. O app procura versões novas no GitHub ao abrir e a cada hora.</p>
-          {update && typeof update === 'object' ? <><p>A versão {versionName(update.version)} saiu.</p>{update.notes.trim() && <Notes text={update.notes} />}<UpdateButton auto={update.auto} /></> : <button className="btn" style={{ justifySelf: 'start' }} disabled={update === 'busy' || !inApp} onClick={look_}>Procurar agora</button>}
-          {update === 'none' && <p>Você está na versão mais nova.</p>}{update === 'error' && <p className="err">Não deu para consultar o GitHub.</p>}</article>
+        {inApp && <article className="box"><h2>Atualização</h2><p>Versão {versionName(v)}. O app procura versões novas no GitHub ao abrir e a cada hora.</p>
+          {update && typeof update === 'object' ? <><p>A versão {versionName(update.version)} saiu.</p>{update.notes.trim() && <Notes text={notesIn(update.notes)} />}<UpdateButton auto={update.auto} /></> : <button className="btn" style={{ justifySelf: 'start' }} disabled={update === 'busy' || !inApp} onClick={look_}>Procurar agora</button>}
+          {update === 'none' && <p>Você está na versão mais nova.</p>}{update === 'error' && <p className="err">Não deu para consultar o GitHub.</p>}</article>}
         <article className="box"><h2>Novidades</h2><p>Tudo o que cada atualização trouxe. A janela abre sozinha depois de atualizar.</p><button className="btn" style={{ justifySelf: 'start' }} onClick={() => window.dispatchEvent(new Event('news'))}>Ver as novidades</button></article>
         <article className="box"><h2>Aprender a usar</h2><p>O passeio mostra cada parte do Codex, no lugar certo.</p><button className="btn" style={{ justifySelf: 'start' }} onClick={() => window.dispatchEvent(new Event('tour'))}>Fazer o passeio</button></article>
         <article className="box"><h2>Do mesmo autor</h2>{PROJECTS.map(([, n, t, u]) => <div key={n}><button className="link" onClick={() => openLink(u)}>{n}</button><p>{t}</p></div>)}</article>

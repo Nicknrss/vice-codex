@@ -1,3 +1,5 @@
+import { lang } from './i18n';
+
 /** Textos do mapa, os mesmos do VIceStation. */
 const STRINGS = {
   cancel: 'Cancelar',
@@ -29,5 +31,7 @@ const STRINGS = {
   mapZoomOut: "Afastar",
 };
 export type StringKey = keyof typeof STRINGS;
-export const LOCALE = 'pt-BR';
+export const LOCALE = lang === 'en' ? 'en-US' : lang;
+/** Dinheiro do jogo: $ 1.500 em português, $1,500 em inglês. */
+export const money = (n: number) => (lang === 'pt-BR' ? '$\u00a0' : '$') + n.toLocaleString(LOCALE);
 export const t = (key: StringKey, vars: Record<string, string | number> = {}) => STRINGS[key].replace(/\{(\w+)\}/g, (all, k) => String(vars[k] ?? all));

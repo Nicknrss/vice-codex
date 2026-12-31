@@ -1,6 +1,6 @@
 [package]
 name = "vice-codex"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 description = "The 100% guide for GTA VI story mode that reads your save"
 authors = ["Nicknrss"]
 license = "GPL-3.0-only"
@@ -23,6 +23,9 @@ tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 tiny_http = "0.12"
 ureq = "3"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
 
 [profile.release]
 strip = true

@@ -15,7 +15,7 @@ const here = (): System => (/android|iphone|ipad/i.test(navigator.userAgent) ? '
 export function Download() {
   const mine = here();
   return (
-    <Section title="Baixe e ligue o seu save" text="Aqui no site você marca tudo à mão. No app, o progresso vem do save do PC, do Xbox ou do PS5. Só leitura: nada é gravado no save.">
+    <Section title="Baixe e ligue o seu save" text="O app acha o save do PC sozinho, busca o do Xbox e o do PS5 e atualiza cada vez que você salva no jogo. Só leitura: nada é gravado no save.">
       <div className="split downloads" id="baixar">
         {[...SYSTEMS].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)).map(s => (
           <article key={s.id} className="box"><h3>{s.name}</h3><p>{s.note}</p>

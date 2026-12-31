@@ -25,3 +25,6 @@ tools/map.webp
 
 # trabalhos guardados para depois
 rascunhos/
+reader/target/
+# o leitor de saves do site: npm run reader
+public/save.wasm

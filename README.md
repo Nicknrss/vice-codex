@@ -18,7 +18,7 @@ It shows what the game itself counts towards 100%, what you still have left, and
 
 </div>
 
-> A fan project, not made or endorsed by Rockstar Games or Take-Two Interactive. It includes no game files. The interface is in Brazilian Portuguese for now.
+> A fan project, not made or endorsed by Rockstar Games or Take-Two Interactive. It includes no game files. In English and Brazilian Portuguese.
 
 If it helps you, **leave a star**: it is free and helps other players find it.
 
@@ -29,6 +29,7 @@ If it helps you, **leave a star**: it is free and helps other players find it.
 | **Your save does the ticking** | Save in the game and the missions, animals, vehicles, unique weapons, secrets and achievements you finished show up as done. On PC, Xbox and PS5. |
 | **The real 100%** | The 34 goals the game tracks, with your count, the steps and the places still missing. |
 | **Map of Leonida** | 11,000+ places. Show only what is left, or what you already did. Every pin linked to a mission or secret opens its guide. |
+| **Site or app** | [The site](https://vicecodex.github.io/) opens your save in the browser and works offline after the first visit. The app keeps up with the game by itself, and one button takes your progress to the site. |
 | **Overlay** | The app becomes a small window over the game with what matters around you and how far it is. |
 | **Missions and secrets** | 101 missions and 84 secrets, events and easter eggs, step by step. The end of the story stays behind a spoiler warning. |
 | **Weapons and cars** | All 121 legendary weapons, a builder that shows each part on the gun and where to buy it, and where to find each car with the right shop for it. |
@@ -57,25 +58,25 @@ If it helps you, **leave a star**: it is free and helps other players find it.
 | Linux, any distribution | [`VIce-Codex-Linux.AppImage`](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Linux.AppImage) (make it executable and open it) |
 | Debian, Ubuntu / Fedora | [`.deb`](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Linux.deb) / [`.rpm`](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Linux.rpm) |
 | Mac | [Apple Silicon](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Mac-Apple.dmg) / [Intel](https://github.com/Nicknrss/vice-codex/releases/latest/download/VIce-Codex-Mac-Intel.dmg) |
-| Phone, or nothing to install | [The site](https://vicecodex.github.io/). You tick things by hand and they stay in your browser. |
+| Phone, or nothing to install | [The site](https://vicecodex.github.io/). Pick your save, bring your progress from the app, or tick things by hand. It all stays in your browser. |
 
 The files are not signed with a paid certificate. Windows may show SmartScreen: choose *More info*, then *Run anyway*. On a Mac, allow the app in *System Settings, Privacy & Security*.
 
 **Updates.** The app checks GitHub when it opens and every hour. On Windows it updates itself with one click; on Linux and Mac it takes you to the download.
 
-**Where the save comes from.** On PC, the app looks for the story saves that the ports keep in `data\7952987A\saves`. For Xbox and PS5, *Ajustes, Seu save* walks you through it.
+**Where the save comes from.** On PC, the app looks for the story saves that the ports keep in `data\7952987A\saves`. For Xbox and PS5, *Settings, Your save* walks you through it. On the site, choose the `saves` folder: the file is read in your browser and never uploaded.
 
 **Overlay.** Use the game in a borderless window: over exclusive full screen it may not show up.
 
 ## Found something?
 
-In **Comunidade**, tell us about a mission, a secret, a weapon, a code or a mistake. The form asks whether it is new and whether it has spoilers, shows what the guide already has that looks like it, and opens a filled-in issue here. Each one is checked before it goes in, with credit to you. See [`CONTRIBUTING.md`](CONTRIBUTING.md). **Never attach your save:** it is personal.
+In **Community**, tell us about a mission, a secret, a weapon, a code or a mistake. The form asks whether it is new and whether it has spoilers, shows what the guide already has that looks like it, and opens a filled-in issue here. Each one is checked before it goes in, with credit to you. See [`CONTRIBUTING.md`](CONTRIBUTING.md). **Never attach your save:** it is personal.
 
 ## Next
 
 - The map following Jason and Lucia live. Today it shows where you last saved.
 - Car customisation.
-- More languages.
+- More languages. See [how to add one](CONTRIBUTING.md#adding-a-language).
 
 ## From the same author
 
@@ -118,6 +119,8 @@ You need [Rust](https://rustup.rs) and [Node.js](https://nodejs.org) 22 or newer
 npm install
 npm run tauri dev
 ```
+
+The site reads saves with the same Rust code, compiled to WebAssembly: `rustup target add wasm32-unknown-unknown`, then `npm run reader`.
 
 The part that talks to the consoles is built with Python, see [`consoles/`](consoles/README.md).
 

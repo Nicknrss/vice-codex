@@ -1,4 +1,5 @@
 /** Nomes, áreas e categorias do mapa de cada requisito dos 100%. As metas e as contas ficam em src-tauri/src/completion.rs. */
+import { LOCALE, money } from './strings';
 import type { Item } from './api';
 
 export type GroupId = 'crime' | 'explore' | 'activities' | 'discover';
@@ -56,5 +57,5 @@ export const ratio = (g: Goal) => Math.min(1, (g.done ?? 0) / g.goal);
 export const nearest = (goals: Goal[]) => goals.filter(g => !isDone(g)).sort((a, b) => ratio(b) - ratio(a));
 /** Média das metas: cada uma vale o mesmo. */
 export const average = (goals: Goal[]) => (goals.length ? Math.floor((goals.reduce((n, g) => n + ratio(g), 0) / goals.length) * 100) : 0);
-export const amount = (g: Goal, n: number) => (g.money ? '$ ' : '') + n.toLocaleString('pt-BR');
+export const amount = (g: Goal, n: number) => (g.money ? money(n) : n.toLocaleString(LOCALE));
 export const tally = (g: Goal) => (isDone(g) ? 'Concluída' : g.done === null ? `Meta: ${amount(g, g.goal)}` : `${amount(g, g.done)} de ${amount(g, g.goal)}`);

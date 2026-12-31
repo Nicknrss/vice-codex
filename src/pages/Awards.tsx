@@ -15,7 +15,7 @@ export function AwardRow({ a, hide, show }: { a: Award; hide?: boolean; show?():
   return (
     <li className={`award${a.have ? '' : ' locked'}`}>
       <button className="award-open" disabled={hide} onClick={() => go('conquistas', a.id)}>
-        <Photo url={hide ? null : awardImage(a)} />
+        <span className={hide ? 'veil' : undefined}><Photo url={awardImage(a)} />{hide && <Icon id="lock" />}</span>
         <span><strong>{hide ? 'Conquista secreta' : a.title}</strong><small>{hide ? 'Pode contar parte da história.' : a.text}{a.at && ` ${fullDate(Date.parse(a.at))}.`}</small>{!hide && <b className="how-to">{a.have ? 'Ver detalhes' : 'Como pegar'}</b>}</span>
       </button>
       <div>{a.gamerscore > 0 && <em className="num">{a.gamerscore} G</em>}{hide && <button className="link" onClick={show}>Mostrar</button>}

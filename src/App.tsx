@@ -18,7 +18,8 @@ import { Mods } from './pages/Mods';
 import { isTipTab, Tips } from './pages/Tips';
 import { Search } from './pages/Search';
 import { SecretPage, Secrets } from './pages/Secrets';
-import { Settings, UpdateButton, type Look } from './pages/Settings';
+import { PALETTES, type Look } from './Look';
+import { Settings, UpdateButton } from './pages/Settings';
 import { bus, Save } from './pages/Save';
 import { PROJECTS } from './Projects';
 import { Coming, markNews, News, newsSeen, openNews } from './News';
@@ -29,12 +30,22 @@ import { ReportHost } from './ReportForm';
 import { applyAction, cleanProgress, emptyProgress, indexRegions, localText, regionAt, type MapAction, type MapPack, type MapProgress } from './shared/map';
 import { useShared, watchPhone } from './store';
 import { LOCALE, t } from './strings';
+import { Arrival } from './Arrival';
+import { lang, say, translated } from './i18n';
+import { Offline } from './Offline';
 import { AREAS, versionName, CodexContext, Icon, type Build, pct, type Codex, type MapAsk, type PageId } from './ui';
 
 const PAGES = new Set<string>([...NAV.flat().map(n => n[0]), ...AREAS.flat().map(a => a[0])]);
 
 /** Coordenadas do jogo para pixels do map.webp (ajuste exato sobre 8.758 pontos do Open GTA 6 Map). */
 const toMap = ([x, y]: [number, number]) => ({ x: x / 2 + 6144, y: 6144 - y / 2 });
+
+/** Os nomes e descrições do mapa no idioma da tela, dos textos do próprio Open GTA 6 Map. */
+async function inLang(pack: MapPack): Promise<MapPack> {
+  if (lang === 'pt-BR') return pack;
+  const text: Record<string, [string, string?, string?]> = await fetch(`${import.meta.env.BASE_URL}map/text-${lang}.json`).then(r => r.json());
+  return { ...pack, credit: translated(pack.credit), categories: translated(pack.categories), regions: translated(pack.regions), markers: pack.markers.map(m => { const x = text[m.id]; return x ? { ...m, name: x[0], ...(x[1] ? { description: x[1] } : {}), ...(x[2] ? { type: x[2] } : {}) } : m; }) };
+}
 
 function useStored<T>(key: string, fallback: T, read: (raw: unknown) => T = r => r as T) {
   const [value, set] = useState<T>(() => { try { const raw = localStorage.getItem(key); return raw ? read(JSON.parse(raw)) : fallback; } catch { return fallback; } });
@@ -51,7 +62,7 @@ export function App() {
   const [content, setContent] = useState<Content | null>(null);
   const [update, setUpdate] = useState<Update | null>(null);
   const [progress, setProgress] = useShared<MapProgress>('vice-codex-map', emptyProgress, cleanProgress);
-  const [look, setLook] = useStored<Look>('vice-codex-look-3', { palette: 'sunset', theme: 'dark' });
+  const [look, setLook] = useStored<Look>('vice-codex-look-3', { palette: 'sunset', theme: 'dark' }, raw => { const l = raw as Look; return { palette: PALETTES.some(p => p[0] === l.palette) ? l.palette : 'sunset', theme: l.theme === 'light' ? 'light' : 'dark' }; });
   const [checks, setChecks] = useShared<Record<string, true>>('vice-codex-checks', () => ({}));
   const [manual, setManualAll] = useShared<Record<string, number>>('vice-codex-manual', () => ({}));
   const [builds, setBuilds] = useShared<Record<string, Build>>('vice-codex-builds', () => ({}));
@@ -74,11 +85,11 @@ export function App() {
   useEffect(() => { document.documentElement.toggleAttribute('data-mini', mini && inApp); }, [mini]);
 
   const skipped = useRef('');
-  const load = useCallback(() => void getState().then(setState, e => setError(String(e))), []);
+  const load = useCallback(() => void getState().then(setState, e => setError(say(e))), []);
   bus.set = s => { setState(s); setError(null); };
-  bus.fail = e => setError(String(e));
+  bus.fail = e => setError(say(e));
   useEffect(() => {
-    void fetch(`${import.meta.env.BASE_URL}map/map.json`).then(r => r.json()).then(setBase, e => setError(`Mapa: ${e}`));
+    void fetch(`${import.meta.env.BASE_URL}map/map.json`).then(r => r.json()).then(inLang).then(setBase, e => setError(`Mapa: ${e}`));
     void loadCommunity().then(setContent);
     const onHash = () => { setRoute(readRoute()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', onHash);
@@ -96,6 +107,8 @@ export function App() {
     return () => { window.removeEventListener('hashchange', onHash); clearInterval(hourly); void off.then(f => f()); };
   }, [load]);
   useEffect(() => { document.documentElement.dataset.palette = look.palette; document.documentElement.dataset.theme = look.theme; }, [look]);
+  // com o jogo na frente, o fundo fica parado: a placa de vídeo é dele
+  useEffect(() => { const rest = () => document.documentElement.toggleAttribute('data-rest', !document.hasFocus()); addEventListener('focus', rest); addEventListener('blur', rest); return () => { removeEventListener('focus', rest); removeEventListener('blur', rest); }; }, []);
   useEffect(() => {
     if (!big) return;
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setBig(null);
@@ -112,6 +125,7 @@ export function App() {
   const bySave = useMemo(() => { const f = current?.finished; return { missions: new Set(f?.missions), spots: new Set(f?.spots), weapons: new Set(f?.weapons), events: new Set(f?.events), tasks: new Set(f?.tasks), vehicles: new Set(f?.vehicles), tools: new Set(f?.tools), animals: f?.animals ?? {}, counts: f?.counts ?? {}, decks: f?.decks ?? null }; }, [current]);
   // o que o save já dá por feito entra no mapa e nas listas sem virar marcação sua
   const seen = useMemo<MapProgress>(() => ({ ...progress, done: { ...Object.fromEntries([...bySave.spots].map(i => [i, new Date(current!.savedAt * 1000).toISOString()])), ...progress.done } }), [progress, bySave, current]);
+  bus.docs = () => ({ 'vice-codex-map': progress as unknown as Record<string, unknown>, 'vice-codex-checks': checks, 'vice-codex-manual': manual, 'vice-codex-builds': builds });
   const player = current?.position ? { ...toMap(current.position), label: 'Onde você salvou' } : null;
   const go = (page: PageId, id?: string) => { if (page === 'mapa') setAsk(null); location.hash = `/${page}${id ? `/${encodeURIComponent(id)}` : ''}`; };
 
@@ -153,6 +167,8 @@ export function App() {
       {tour && pack && <Tour go={go} close={() => { localStorage.setItem('vice-codex-tour', '1'); setTour(false); closeNews(); }} />}
       {update && <div className="toast" role="status"><span>Saiu a versão {versionName(update.version)}. <button className="link" onClick={() => setComing(true)}>Ver o que vem</button></span><UpdateButton auto={update.auto} /><button className="icon-btn" aria-label="Agora não" onClick={() => { skipped.current = update.version; setUpdate(null); }}><Icon id="close" /></button></div>}
       <ReportHost />
+      <Arrival done={() => location.reload()} />
+      <Offline />
       {big && <button className="lightbox" aria-label="Fechar foto" onClick={() => setBig(null)}><img src={image(big)} alt="" /></button>}
     </CodexContext.Provider>
   );

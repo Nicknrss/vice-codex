@@ -12,7 +12,7 @@ const CHAPTERS: { name: string; steps: Step[] }[] = [
     { page: 'busca', at: '.search-box', title: 'Procure qualquer coisa', text: 'Missão, personagem, animal, loja, arma, código: escreva em português ou no nome original.' },
   ] },
   { name: 'Seu save', steps: [
-    { page: 'save', at: '.live, .ways, .page .note', title: onSite ? 'No site, você marca à mão' : 'Ligue o save uma vez', text: onSite ? 'O que você marcar fica guardado neste aparelho. O app lê o save do PC, do Xbox ou do PS5 e marca sozinho.' : 'No PC ele costuma achar sozinho. Xbox e PS5 também dão. Salvou no jogo, atualizou aqui. O Codex só lê: nunca mexe no save.' },
+    { page: 'save', at: '.live, .ways, .page .note', title: onSite ? 'Traga o seu save' : 'Ligue o save uma vez', text: onSite ? 'Escolha a pasta do save e o Codex marca o que você já fez. Ele é lido aqui mesmo, sem sair do aparelho. Sem save, marque à mão.' : 'No PC ele costuma achar sozinho. Xbox e PS5 também dão. Salvou no jogo, atualizou aqui. O Codex só lê: nunca mexe no save.' },
   ] },
   { name: 'Os 100%', steps: [
     { page: 'guia', at: '.areas', title: 'O que falta para os 100%', text: 'Cada quadro é uma meta. Clique para ver o passo a passo, as fotos e só os lugares que ainda faltam.' },

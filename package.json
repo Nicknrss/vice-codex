@@ -1,13 +1,15 @@
 {
   "name": "vice-codex",
   "private": true,
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "reader": "cargo build --release --target wasm32-unknown-unknown --manifest-path reader/Cargo.toml && node -e \"require('fs').copyFileSync('reader/target/wasm32-unknown-unknown/release/vice_codex_reader.wasm','public/save.wasm')\"",
+    "lang": "node tools/i18n.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^6.0.1",

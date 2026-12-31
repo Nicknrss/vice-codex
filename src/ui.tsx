@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { image, type State } from './api';
+import { image, inApp, type State } from './api';
 import type { Award } from './awards';
 import type { Goal } from './guide';
 import type { MapMarker, MapPack, MapProgress } from './shared/map';
@@ -45,6 +45,7 @@ const ICONS: Record<string, string> = {
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
   sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
   pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', back: 'M15 5l-7 7 7 7', check: 'M20 6 9 17l-5-5', close: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18', offline: 'M4 4l16 16M12 19h.01M8.5 15.5a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4.5-2.7M2 8.5A15 15 0 0 1 6 5.9M13 9a10 10 0 0 1 6 3M10.5 5a15 15 0 0 1 11.5 3.5',
   bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4', star: 'M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', me: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3', filter: 'M4 6h16M7 12h10M10 18h4', flag: 'M5 21V4h11l-1.5 4L16 12H5', send: 'M4 11.5 20 4l-5.5 16-3.2-6.8zM20 4l-8.7 9.2', help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.4 9.3a2.7 2.7 0 1 1 3.7 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1', next: 'M9 5l7 7-7 7',
 };
 export const Icon = ({ id }: { id: string }) => (
@@ -77,18 +78,50 @@ export function relative(ms: number): string {
 export const fullDate = (ms: number) => new Date(ms).toLocaleString(LOCALE, { dateStyle: 'long', timeStyle: 'short' });
 export const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-/** Uma foto da internet; sem ela (ou sem conexão), mostra um pedaço do mapa. */
+/** A vez de cada foto: a gta.wiki recusa quem pede muitas ao mesmo tempo. No app, quem organiza a fila é o Rust. */
+const AT_ONCE = inApp ? 24 : 6;
+let busy = 0;
+const line: (() => void)[] = [];
+const next = () => { while (busy < AT_ONCE && line.length) { busy++; line.shift()!(); } };
+const free = () => { busy--; next(); };
+const loaded = new Set<string>();
+const TRIES = 6;
+
+/** Uma foto da internet; sem ela (ou sem conexão), mostra a cor do tema. */
 export function Photo({ url, alt = '', contain, onClick }: { url?: string | null; alt?: string; contain?: boolean; onClick?(): void }) {
-  const [bad, setBad] = useState(0);
+  const box = useRef<HTMLElement>(null);
+  const [go, setGo] = useState(() => !!url && loaded.has(url));
+  const [small, setSmall] = useState(false);
+  const [bad, setBad] = useState(false);
   const tries = useRef(0);
-  useEffect(() => { tries.current = 0; setBad(0); }, [url]);
-  // a wiki recusa quando se pede muita foto de uma vez: espera e tenta de novo
-  useEffect(() => { if (bad < 2 || tries.current >= 3) return; const t = setTimeout(() => { tries.current++; setBad(0); }, 2500 * (tries.current + 1)); return () => clearTimeout(t); }, [bad]);
+  const release = useRef<(() => void) | null>(null);
+  const done = () => { release.current?.(); release.current = null; };
+  useEffect(() => { tries.current = 0; setBad(false); setSmall(false); setGo(!!url && loaded.has(url)); }, [url]);
+  // entra na fila ao chegar perto da tela; sai dela se a página mudar antes
+  useEffect(() => {
+    if (!url || go || bad) return;
+    let turn: (() => void) | null = null;
+    const eye = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      eye.disconnect();
+      turn = () => { turn = null; release.current = free; setGo(true); };
+      line.push(turn);
+      next();
+    }, { rootMargin: '400px' });
+    eye.observe(box.current!);
+    return () => { eye.disconnect(); if (turn) line.splice(line.indexOf(turn), 1); };
+  }, [url, go, bad]);
+  useEffect(() => done, []);
+  // recusada: espera cada vez mais e volta para a fila
+  useEffect(() => { if (!bad || tries.current >= TRIES) return; const t = setTimeout(() => setBad(false), Math.min(30, 2 ** ++tries.current) * 1000); return () => clearTimeout(t); }, [bad]);
+  const thumb = /\/(640|960|1280)px-/;
+  const src = url && (small ? url.replace(thumb, '/360px-') : url);
   // a wiki não aumenta: se o original é menor que a miniatura pedida, vale a menor
-  const src = url && bad === 1 ? url.replace(/\/(640|960|1280)px-/, '/360px-') : url;
-  const inner = src && bad < 2 ? <img src={image(src)} alt={alt} loading="lazy" decoding="async" onError={() => setBad(b => (b || !/\/(640|960|1280)px-/.test(url!) ? 2 : 1))} /> : null;
+  const fail = () => { if (!small && thumb.test(url!)) return setSmall(true); done(); setGo(false); setBad(true); };
+  const inner = src && go ? <img src={image(src)} alt={alt} decoding="async" onLoad={() => { loaded.add(url!); done(); }} onError={fail} /> : null;
   const cls = `photo${inner ? '' : ' none'}${contain ? ' contain' : ''}`;
-  return onClick && inner ? <button className={cls} onClick={onClick} aria-label={`Ampliar foto${alt ? `: ${alt}` : ''}`}>{inner}</button> : <span className={cls}>{inner}</span>;
+  const hold = (el: HTMLElement | null) => { box.current = el; };
+  return onClick && inner ? <button ref={hold} className={cls} onClick={onClick} aria-label={`Ampliar foto${alt ? `: ${alt}` : ''}`}>{inner}</button> : <span ref={hold} className={cls}>{inner}</span>;
 }
 export const photoOf = (pack: MapPack | null, m?: MapMarker) => (pack?.photos && m?.photo ? pack.photos + m.photo : null);
 

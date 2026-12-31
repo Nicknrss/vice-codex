@@ -22,7 +22,7 @@ import {
   markerDescription,
   type MapTexts,
 } from './shared/map';
-import type { StringKey } from './strings';
+import { LOCALE, type StringKey } from './strings';
 import { report } from './report';
 import { inApp } from './api';
 import { isDone } from './guide';
@@ -149,7 +149,7 @@ const COMMON = new Set(['vehicle', 'hunting', 'clothing', 'store', 'card', 'maga
 /** Um pixel da imagem são 2 metros do jogo. */
 const METERS = 2;
 const NEAR_LEVEL = 5.5;
-const far = (px: number) => { const m = px * METERS; return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`; };
+const far = (px: number) => { const m = px * METERS; return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLocaleString(LOCALE, { maximumFractionDigits: 1 })} km`; };
 
 /** Contorno da região como caminho SVG (regra par-ímpar). */
 const regionPath = (r: MapRegion) => r.rings.map(ring => `M${ring.map(([x, y]) => `${x},${y}`).join('L')}Z`).join('');

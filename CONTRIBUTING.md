@@ -11,3 +11,12 @@ O jeito mais fácil de relatar é pelo app ou pelo [site](https://vicecodex.gith
 5. **Crédito.** O usuário do GitHub de quem relatou vai no guia e nas novidades da versão (`src/content/news.json`).
 
 O que é só conteúdo (locais, avisos, guias) entra em `community/content.json` e chega a todo mundo sem versão nova.
+
+## Adding a language
+
+The code is written in Portuguese. When it is built, `tools/i18n.mjs` swaps each sentence for its translation.
+
+1. Copy `src/i18n/en.json` to `src/i18n/<code>.json` and translate the values, never the keys. `{0}`, `{1}` stand for numbers and names: keep them, in any order.
+2. Add the language to `LANGS` in `src/i18n.ts`, and its number format to `LOCALE` in `src/strings.ts`.
+3. Names of the places on the map go in `public/map/text-<code>.json`, made by `tools/map_text.py`.
+4. `npm run lang` lists what is still missing. Sentences that stay the same in every language are in `tools/i18n-same.json`.

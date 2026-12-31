@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { translated } from './i18n';
 
 export interface Variant { name: string; stats: number[] | null; store?: string; area?: string; price?: number; at?: string[]; where?: string; base?: string }
 export interface Weapon { name: string; stats: number[]; fire: string; caliber: string; mag: number | null; price: number | null; image: string | null; stores: [string, string][]; parts: [string, string, number | null, string][]; variants: Variant[] }
@@ -15,7 +16,7 @@ const cache = new Map<string, unknown>();
 export function useData<T>(name: 'weapons' | 'vehicles' | 'animals' | 'missions' | 'real' | 'links'): T | null {
   const [data, setData] = useState(() => (cache.get(name) as T) ?? null);
   useEffect(() => {
-    if (!data) void fetch(`${import.meta.env.BASE_URL}data/${name}.json`).then(r => r.json()).then(d => { cache.set(name, d); setData(d); });
+    if (!data) void fetch(`${import.meta.env.BASE_URL}data/${name}.json`).then(r => r.json()).then(raw => { const d = translated(raw) as NonNullable<T>; cache.set(name, d); setData(d); });
   }, [name, data]);
   return data;
 }

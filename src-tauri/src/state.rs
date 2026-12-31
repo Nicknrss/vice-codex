@@ -1,8 +1,8 @@
 //! O que a tela mostra: a pasta do port, os saves, o save em uso e o que o VIceStation já sabe.
 
-use crate::completion::{completion, goals, Completion, Item};
-use crate::finished::{finished, fog, Finished, Fog};
+use crate::completion::{goals, Item};
 use crate::save::{self, downloaded, story_files};
+use crate::shown::{show, Read};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -57,20 +57,6 @@ pub fn station(dir: &Path) -> Option<Station> {
     })
 }
 
-#[derive(Serialize, Clone)]
-#[serde(rename_all = "camelCase")]
-pub struct Read {
-    pub label: String,
-    pub saved_at: u64,
-    pub percent: f32,
-    pub completion: Completion,
-    /// Marcas das conquistas; None se o save não trouxer a lista.
-    pub awards: Option<Vec<String>>,
-    pub position: Option<(f64, f64)>,
-    pub finished: Finished,
-    pub fog: Option<Fog>,
-}
-
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SlotInfo {
@@ -110,9 +96,7 @@ fn stamp(file: &Path) -> Stamp {
 }
 
 fn read(file: &Path) -> Result<Read, String> {
-    let save = save::read(file)?;
-    let stats = save.stats()?;
-    Ok(Read { fog: fog(&save.revealed()), finished: finished(&save, &stats), completion: completion(&stats), awards: save.awards().ok(), position: save.position(), label: save.label, saved_at: save.saved_at, percent: save.percent })
+    show(save::read(file)?)
 }
 
 /// Pastas de port achadas nos discos; None = ainda não procurou.

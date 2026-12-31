@@ -1,3 +1,5 @@
+import { storedRead } from './handoff';
+import { lang } from './i18n';
 import { getVersion } from '@tauri-apps/api/app';
 import { convertFileSrc, invoke, isTauri } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
@@ -67,8 +69,8 @@ export interface PhoneInfo { url: string; qr: string }
 export const phoneInfo = () => invoke<PhoneInfo | null>('phone_info');
 export const phoneSet = (on: boolean) => invoke<PhoneInfo | null>('phone_set', { on });
 export const getState = (): Promise<State> => (inApp ? invoke<State>('get_state') : onPhone ? pc('state').then(r => r.json()) : siteState());
-/** No site não há save: só as metas do jogo, para marcar à mão. */
-const siteState = async (): Promise<State> => ({ settings: { portDir: null, source: 'manual', file: null }, station: null, portDir: null, ports: [], slots: [], current: null, currentSlot: null, unreadable: [], goals: await fetch(`${import.meta.env.BASE_URL}data/goals.json`).then(r => r.json()) });
+/** No site: o save que a pessoa abriu neste navegador ou, sem ele, só as metas do jogo, para marcar à mão. */
+const siteState = async (): Promise<State> => ({ settings: { portDir: null, source: 'manual', file: null }, station: null, portDir: null, ports: [], slots: [], current: storedRead(), currentSlot: null, unreadable: [], goals: await fetch(`${import.meta.env.BASE_URL}data/goals.json`).then(r => r.json()) });
 export const searchSaves = () => invoke<State>('search_saves');
 export const setSettings = (settings: Settings) => invoke<State>('set_settings', { settings });
 export const onSavesChanged = (fn: () => void) => listen('saves-changed', fn);
@@ -83,6 +85,8 @@ export const consoleCancel = () => invoke<void>('console_cancel');
 export const consoleForget = (which: 'xbox' | 'ps5') => invoke<State>('console_forget', { which });
 export const onConsole = (fn: (s: ConsoleStep) => void) => listen<ConsoleStep>('console', e => fn(e.payload));
 
+/** O texto da versão traz um bloco por idioma: <!-- pt-BR --> … <!-- en --> … */
+export const notesIn = (notes: string) => { const parts = notes.split(/<!-- (pt-BR|en) -->/); const i = parts.indexOf(lang); return i < 0 ? notes : parts[i + 1]; };
 export const checkUpdate = () => invoke<Update | null>('check_update');
 /** O Rust consulta o GitHub de novo antes de baixar: nada daqui decide o endereço. */
 export const installUpdate = () => invoke<void>('install_update');

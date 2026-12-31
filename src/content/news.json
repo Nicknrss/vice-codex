@@ -1,5 +1,61 @@
 [
   {
+    "version": "1.0.0-beta.2",
+    "title": "Leve o Codex para qualquer lugar",
+    "intro": "Seu save no site, o Codex em inglês, temas novos e um app que se recupera sozinho.",
+    "items": [
+      {
+        "icon": "save",
+        "title": "Seu save, direto no site",
+        "text": "Escolha a pasta ou o arquivo do save e o site marca o que você já fez. Ele é lido no navegador: nada é enviado.",
+        "to": "save",
+        "cta": "Abrir o seu save"
+      },
+      {
+        "icon": "offline",
+        "title": "Leve o progresso do app para o site",
+        "text": "Um botão no app abre o site com tudo marcado. Serve também para o save do Xbox e do PS5, e para ver no celular com o PC desligado.",
+        "to": "save",
+        "cta": "Levar para o site"
+      },
+      {
+        "icon": "globe",
+        "title": "Português e inglês",
+        "text": "O Codex inteiro agora está também em inglês, com o mapa. Troque no globo do topo ou em Preferências.",
+        "to": "config",
+        "cta": "Escolher o idioma"
+      },
+      {
+        "icon": "star",
+        "title": "Sete temas de Leonida",
+        "text": "Pôr do sol, Ocean Drive, Noite em Vice Beach, Vice City 1986, Grassrivers, Leonida Keys e Port Gellhorn. Todos no claro e no escuro.",
+        "to": "config",
+        "cta": "Escolher o tema"
+      },
+      {
+        "icon": "offline",
+        "title": "O site sem internet",
+        "text": "Depois da primeira visita, o guia abre sem conexão. O mapa inteiro pode ser guardado em Preferências.",
+        "to": "config",
+        "cta": "Guardar o mapa"
+      },
+      {
+        "icon": "check",
+        "title": "O app se recupera sozinho",
+        "text": "Se a janela parar de responder, o Codex recarrega ou se reabre na mesma página, e anota o motivo.",
+        "to": "inicio",
+        "cta": "Ir para o Início"
+      },
+      {
+        "icon": "conquistas",
+        "title": "Conquistas com imagem",
+        "text": "As imagens que faltavam agora aparecem. As secretas ficam desfocadas até você revelar.",
+        "to": "conquistas",
+        "cta": "Ver as conquistas"
+      }
+    ]
+  },
+  {
     "version": "1.0.0-beta.1",
     "title": "VIce Codex 1.0 beta",
     "intro": "O guia de Leonida que lê o seu save e mostra só o que falta.",

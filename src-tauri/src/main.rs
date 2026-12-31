@@ -1,11 +1,13 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod completion;
-mod finished;
 mod consoles;
+mod finished;
+mod guard;
 mod net;
 mod phone;
 mod save;
+mod shown;
 mod state;
 mod store;
 
@@ -186,6 +188,35 @@ fn decode_url(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
+/// Se o navegador interno da abertura anterior ainda está fechando, criar a janela falha: espera e tenta de novo.
+fn main_window(app: &tauri::App) -> tauri::Result<WebviewWindow> {
+    let config = &app.config().app.windows[0];
+    let mut tries = 0;
+    loop {
+        match tauri::WebviewWindowBuilder::from_config(app, config)?.build() {
+            Err(e) if tries < 10 => {
+                guard::note(app.handle(), &format!("a janela não abriu ({e}); tento de novo"));
+                tries += 1;
+                std::thread::sleep(Duration::from_millis(700));
+            }
+            done => return done,
+        }
+    }
+}
+
+/// Abre o site com o progresso. Os dados vão depois do #, que o navegador não envia a ninguém; como o endereço
+/// fica longo demais para o Windows, quem o abre é uma página temporária deste PC.
+#[tauri::command(async)]
+fn take_to_site(handle: AppHandle, data: String) -> Result<(), String> {
+    if data.len() > 2 << 20 || !data.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_') {
+        return Err("dados inválidos".into());
+    }
+    let file = handle.path().app_cache_dir().map_err(|e| e.to_string())?.join("site.html");
+    let page = format!("<!doctype html><meta charset=\"utf-8\"><title>VIce Codex</title><script>location.replace('https://vicecodex.github.io/#/trazer/{data}')</script>");
+    std::fs::create_dir_all(file.parent().unwrap()).and_then(|_| std::fs::write(&file, page)).map_err(|e| e.to_string())?;
+    tauri_plugin_opener::open_path(&file, None::<&str>).map_err(|e| e.to_string())
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -214,9 +245,10 @@ fn main() {
             let handle = app.handle().clone();
             phone::resume(&handle);
             std::thread::spawn(move || watch(handle));
+            guard::watch(main_window(app)?);
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_state, search_saves, set_settings, game_art, console_start, console_pick, console_cancel, console_forget, store_get, store_put, phone_info, phone_set, fetch_text, check_update, install_update, overlay])
+        .invoke_handler(tauri::generate_handler![get_state, search_saves, set_settings, game_art, console_start, console_pick, console_cancel, console_forget, store_get, store_put, phone_info, phone_set, fetch_text, check_update, install_update, overlay, take_to_site, guard::alive])
         .run(tauri::generate_context!())
         .expect("falha ao abrir o VIce Codex");
 }
